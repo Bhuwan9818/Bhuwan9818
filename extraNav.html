@@ -1,0 +1,497 @@
+        <div class="mega-dropdown products-dropdown" data-dropdown="products" aria-label="Products dropdown">
+          <style>
+            /* Products dropdown — refined professional UI */
+            .products-dropdown {
+              display: grid;
+              grid-template-columns: 280px 1fr;
+              gap: 20px;
+              align-items: start;
+              padding: 22px 36px;
+              background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 243, 235, 0.98));
+              border-radius: 0 0 12px 12px;
+              box-shadow: 0 10px 30px rgba(30, 30, 30, 0.08);
+            }
+
+            .products-dropdown .products-list {
+              background: rgba(255, 255, 255, 0.9);
+              border-radius: 10px;
+              padding: 12px;
+              box-shadow: 0 6px 18px rgba(40, 40, 40, 0.04);
+              max-height: 420px;
+              overflow: auto;
+            }
+
+            .products-dropdown .products-list button {
+              display: flex;
+              align-items: center;
+              width: 100%;
+              text-align: left;
+              gap: 10px;
+              padding: 10px 12px;
+              font-weight: 600;
+              color: #333;
+              border-radius: 8px;
+              background: transparent;
+              border: none;
+              cursor: pointer;
+              transition: all .15s ease;
+            }
+
+            .products-dropdown .products-list button:hover,
+            .products-dropdown .products-list button.active {
+              background: linear-gradient(90deg, #fdeccf, #fff);
+              color: #b71c1c;
+              transform: translateY(-2px);
+              box-shadow: 0 6px 14px rgba(183, 28, 28, 0.08);
+            }
+
+            .products-dropdown .products-panel {
+              min-height: 260px;
+              padding: 8px;
+            }
+
+            .products-dropdown .products-panel .panel-header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 12px;
+              margin-bottom: 12px;
+            }
+
+            .products-dropdown .products-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+              gap: 14px;
+            }
+
+            .products-dropdown .card {
+              background: #fff;
+              border-radius: 10px;
+              overflow: hidden;
+              box-shadow: 0 6px 18px rgba(20, 20, 20, 0.04);
+              display: flex;
+              flex-direction: column;
+              transition: transform .18s ease, box-shadow .18s ease;
+            }
+
+            .products-dropdown .card:hover {
+              transform: translateY(-6px);
+              box-shadow: 0 12px 30px rgba(30, 30, 30, 0.08);
+            }
+
+            .products-dropdown .card img {
+              width: 100%;
+              height: 110px;
+              object-fit: cover;
+              display: block;
+            }
+
+            .products-dropdown .card .meta {
+              padding: 10px;
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+            }
+
+            .products-dropdown .card .meta h6 {
+              margin: 0;
+              font-size: 0.95rem;
+              color: #222;
+              font-weight: 700;
+            }
+
+            .products-dropdown .card .meta p {
+              margin: 0;
+              font-size: 0.82rem;
+              color: #666;
+            }
+
+            .products-dropdown .card .meta .cta {
+              margin-top: 8px;
+              align-self: flex-start;
+              background: #b71c1c;
+              color: #fff;
+              border: none;
+              padding: 6px 10px;
+              border-radius: 20px;
+              font-weight: 700;
+              font-size: 0.85rem;
+              cursor: pointer;
+            }
+
+            /* small screens: stack */
+            @media (max-width: 880px) {
+              .products-dropdown {
+                grid-template-columns: 1fr;
+                padding: 12px;
+              }
+
+              .products-dropdown .products-list {
+                display: flex;
+                gap: 8px;
+                overflow: auto;
+                max-height: unset;
+                padding: 8px;
+              }
+
+              .products-dropdown .products-list button {
+                white-space: nowrap;
+                padding: 8px 10px;
+              }
+            }
+          </style>
+
+          <!-- Left: categories -->
+          <div class="products-list" role="list" aria-label="Product categories">
+            <button class="product-cat active" data-target="firstSet">Corrugation Industry</button>
+            <button class="product-cat" data-target="secondSet">Mono Cartons</button>
+            <button class="product-cat" data-target="thirdSet">Core Industry</button>
+            <button class="product-cat" data-target="fourthSet">Carry Bags / Envelopes</button>
+            <button class="product-cat" data-target="fifthSet">Cement / E‑commerce</button>
+            <button class="product-cat" data-target="sixthSet">Luxury Packaging</button>
+            <button class="product-cat" data-target="seventhSet">Laminate Industry</button>
+            <button class="product-cat" data-target="eightSet">MG Papers</button>
+            <button class="product-cat" data-target="ninthSet">Newspapers</button>
+            <button class="product-cat" data-target="tenthSet">Food Industry</button>
+            <button class="product-cat" data-target="eleventhSet">Cups</button>
+            <button class="product-cat" data-target="twelthSet">Printing</button>
+            <button class="product-cat" data-target="thirteenthSet">Cosmetics</button>
+            <button class="product-cat" data-target="fourteenthSet">Tissues</button>
+            <button class="product-cat" data-target="fifteenthSet">Barrier Coated</button>
+            <button class="product-cat" data-target="sixteenthSet">Finished Products</button>
+          </div>
+
+          <!-- Right: preview panel -->
+          <div class="products-panel" aria-live="polite">
+            <!-- firstSet: Corrugation (default visible) -->
+            <div class="products-set" data-set="firstSet">
+              <div class="panel-header">
+                <div>
+                  <h4 style="margin:0;color:#b71c1c;">Corrugation Industry</h4>
+                  <p style="margin:2px 0 0 0;color:#666;font-size:0.92rem;">High-strength liners and fluting for
+                    packaging.</p>
+                </div>
+                <div style="font-size:0.95rem;color:#666;">Explore popular materials</div>
+              </div>
+              <div class="products-grid">
+                <article class="card" role="article" aria-label="Kraft Liner Board">
+                  <img src="https://shitlapapers.com/wp-content/uploads/2024/06/Kraft-Liner-Board.webp"
+                    alt="Kraft Liner Board">
+                  <div class="meta">
+                    <h6>Kraft Liner Board (KLB)</h6>
+                    <p>Durable liner for heavy duty corrugation.</p>
+                    <button class="cta">View</button>
+                  </div>
+                </article>
+
+                <article class="card" role="article" aria-label="Virgin Top Liner">
+                  <img src="https://shitlapapers.com/wp-content/uploads/2024/06/Virgin-Top-Liner.webp"
+                    alt="Virgin Top Liner">
+                  <div class="meta">
+                    <h6>Virgin Top Liner</h6>
+                    <p>Consistent surface and strength for printing.</p>
+                    <button class="cta">View</button>
+                  </div>
+                </article>
+
+                <article class="card" role="article" aria-label="Semi Chemical Fluting">
+                  <img src="https://shitlapapers.com/wp-content/uploads/2024/06/Semi-Chemical-Fluting-Medium.webp"
+                    alt="Semi Chemical Fluting">
+                  <div class="meta">
+                    <h6>Semi Chemical Fluting Medium</h6>
+                    <p>Reliable fluting for structural integrity.</p>
+                    <button class="cta">View</button>
+                  </div>
+                </article>
+
+                <article class="card" role="article" aria-label="White Kraft Liner">
+                  <img src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp"
+                    alt="White Kraft Liner">
+                  <div class="meta">
+                    <h6>White Kraft Liner</h6>
+                    <p>Premium white finish for retail packaging.</p>
+                    <button class="cta">View</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- other sets: condensed previews (only one visible at a time via JS) -->
+            <div class="products-set" data-set="secondSet" hidden>
+              <div class="panel-header">
+                <div>
+                  <h4 style="margin:0;color:#b71c1c;">Mono Cartons</h4>
+                  <p style="margin:2px 0 0 0;color:#666;">Duplex & coated boards for retail boxes.</p>
+                </div>
+              </div>
+              <div class="products-grid">
+                <article class="card"><img src="https://shitlapapers.com/wp-content/uploads/2024/07/duplex-boards.webp"
+                    alt="">
+                  <div class="meta">
+                    <h6>Duplex Boards</h6>
+                    <p>High-quality printing surface.</p><button class="cta">View</button>
+                  </div>
+                </article>
+                <article class="card"><img src="https://shitlapapers.com/wp-content/uploads/2024/07/Coated-Boards.webp"
+                    alt="">
+                  <div class="meta">
+                    <h6>Coated Boards</h6>
+                    <p>Excellent print results.</p><button class="cta">View</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="products-set" data-set="thirdSet" hidden>
+              <div class="panel-header">
+                <h4 style="margin:0;color:#b71c1c;">Core Industry</h4>
+              </div>
+              <div class="products-grid">
+                <article class="card"><img
+                    src="https://shitlapapers.com/wp-content/uploads/2024/07/BF-Based-Kraft-Boards.webp" alt="">
+                  <div class="meta">
+                    <h6>BF Based Kraft Board</h6>
+                    <p>Core strength products.</p><button class="cta">View</button>
+                  </div>
+                </article>
+                <article class="card"><img src="https://shitlapapers.com/wp-content/uploads/2024/07/Grey-Boards.webp"
+                    alt="">
+                  <div class="meta">
+                    <h6>Grey Boards</h6>
+                    <p>Bulk core material.</p><button class="cta">View</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="products-set" data-set="fourthSet" hidden>
+              <div class="panel-header">
+                <h4 style="margin:0;color:#b71c1c;">Carry Bags / Envelopes</h4>
+              </div>
+              <div class="products-grid">
+                <article class="card"><img
+                    src="https://shitlapapers.com/wp-content/uploads/2024/07/MG-Carry-Bag-Kraft-Paper.webp" alt="">
+                  <div class="meta">
+                    <h6>MG Carry Bag Kraft Paper</h6>
+                    <p>Strong, printable carry bag stock.</p><button class="cta">View</button>
+                  </div>
+                </article>
+                <article class="card"><img
+                    src="https://shitlapapers.com/wp-content/uploads/2024/07/Bleached-Kraft-Paper.webp" alt="">
+                  <div class="meta">
+                    <h6>Bleached Kraft Paper</h6>
+                    <p>Bright finish for premium bags.</p><button class="cta">View</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- remaining sets kept minimal to keep dropdown compact -->
+            <div class="products-set" data-set="fifthSet" hidden>
+              <div class="panel-header">
+                <h4 style="margin:0;color:#b71c1c;">Cement / E‑commerce</h4>
+              </div>
+              <div class="products-grid">
+                <article class="card"><img
+                    src="https://shitlapapers.com/wp-content/uploads/2024/08/Unbleached-Sack-Kraft.webp" alt="">
+                  <div class="meta">
+                    <h6>Unbleached Sack Kraft</h6>
+                    <p>For sacks & bulk packaging.</p><button class="cta">View</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="products-set" data-set="sixthSet" hidden>
+              <div class="panel-header">
+                <h4 style="margin:0;color:#b71c1c;">Luxury Packaging</h4>
+              </div>
+              <div class="products-grid"></div>
+              <article class="card"><img
+                  src="https://shitlapapers.com/wp-content/uploads/2024/08/Kappa-Paper-Board-Kappa-Board-Rigid-Boxes-1.webp"
+                  alt="">
+                <div class="meta">
+                  <h6>Rigid Boxes / Kappa Board</h6>
+                  <p>Premium rigid packaging.</p><button class="cta">View</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="products-set" data-set="seventhSet" hidden>
+            <div class="panel-header">
+              <h4 style="margin:0;color:#b71c1c;">Laminate Industry</h4>
+            </div>
+            <div class="products-grid">
+              <article class="card"><img
+                  src="https://shitlapapers.com/wp-content/uploads/2024/08/Regular-Absorbent-Kraft-Paper.webp" alt="">
+                <div class="meta">
+                  <h6>Regular Absorbent Kraft</h6>
+                  <p>Laminate / separator grades.</p><button class="cta">View</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="products-set" data-set="eightSet" hidden>
+            <div class="panel-header">
+              <h4 style="margin:0;color:#b71c1c;">MG Papers</h4>
+            </div>
+            <div class="products-grid">
+              <article class="card"><img
+                  src="https://shitlapapers.com/wp-content/uploads/2024/08/Unbleached-MG-Kraft-Paper.webp" alt="">
+                <div class="meta">
+                  <h6>Unbleached MG Kraft</h6>
+                  <p>Industrial MG grades.</p><button class="cta">View</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="products-set" data-set="ninthSet" hidden>
+            <div class="panel-header">
+              <h4 style="margin:0;color:#b71c1c;">Newspapers</h4>
+            </div>
+            <div class="products-grid"></div>
+            <article class="card"><img
+                src="https://shitlapapers.com/wp-content/uploads/2024/08/Virgin-News-Print-Paper.webp" alt="">
+              <div class="meta">
+                <h6>Virgin News Print</h6>
+                <p>Classic newsprint.</p><button class="cta">View</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="products-set" data-set="tenthSet" hidden>
+          <div class="panel-header">
+            <h4 style="margin:0;color:#b71c1c;">Food Industry</h4>
+          </div>
+          <div class="products-grid">
+            <article class="card"><img
+                src="https://shitlapapers.com/wp-content/uploads/2024/08/Sandwich-Wrapping-Paper.webp" alt="">
+              <div class="meta">
+                <h6>Sandwich Wrapping Paper</h6>
+                <p>Food-safe wrapping solutions.</p><button class="cta">View</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="products-set" data-set="eleventhSet" hidden>
+          <div class="panel-header">
+            <h4 style="margin:0;color:#b71c1c;">Cups</h4>
+          </div>
+          <div class="products-grid">
+            <article class="card"><img src="https://shitlapapers.com/wp-content/uploads/2024/09/Brown-Cup-Boards.webp"
+                alt="">
+              <div class="meta">
+                <h6>Brown Cup Boards</h6>
+                <p>Heat-sealable cup boards.</p><button class="cta">View</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="products-set" data-set="twelthSet" hidden>
+          <div class="panel-header">
+            <h4 style="margin:0;color:#b71c1c;">Printing</h4>
+          </div>
+          <div class="products-grid">
+            <article class="card"><img src="https://shitlapapers.com/wp-content/uploads/2024/09/Maplitho-Paper.webp"
+                alt="">
+              <div class="meta">
+                <h6>Maplitho Paper</h6>
+                <p>Quality printing stock.</p><button class="cta">View</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="products-set" data-set="thirteenthSet" hidden>
+          <div class="panel-header">
+            <h4 style="margin:0;color:#b71c1c;">Cosmetics</h4>
+          </div>
+          <div class="products-grid">
+            <article class="card"><img src="https://shitlapapers.com/wp-content/uploads/2024/10/Ivory-Kraft.webp"
+                alt="">
+              <div class="meta">
+                <h6>Ivory Kraft</h6>
+                <p>Elegant packaging papers.</p><button class="cta">View</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="products-set" data-set="fourteenthSet" hidden>
+          <div class="panel-header">
+            <h4 style="margin:0;color:#b71c1c;">Tissues</h4>
+          </div>
+          <div class="products-grid">
+            <article class="card"><img src="https://shitlapapers.com/wp-content/uploads/2024/10/soft-tissue.webp"
+                alt="">
+              <div class="meta">
+                <h6>Soft Tissue</h6>
+                <p>Premium tissue grades.</p><button class="cta">View</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="products-set" data-set="fifteenthSet" hidden>
+          <div class="panel-header">
+            <h4 style="margin:0;color:#b71c1c;">Barrier Coated</h4>
+          </div>
+          <div class="products-grid"></div>
+          <article class="card"><img src="https://shitlapapers.com/wp-content/uploads/2024/10/PE-Coated-Paper.webp"
+              alt="">
+            <div class="meta">
+              <h6>PE Coated Paper</h6>
+              <p>Barrier & sealing grades.</p><button class="cta">View</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="products-set" data-set="sixteenthSet" hidden>
+          <div class="panel-header">
+            <h4 style="margin:0;color:#b71c1c;">Finished Products</h4>
+          </div>
+          <div class="products-grid"></div>
+          <article class="card"><img
+              src="https://shitlapapers.com/wp-content/uploads/2024/10/Food-Wrapping-Paper-Customized.webp" alt="">
+            <div class="meta">
+              <h6>Customized Food Wrapping</h6>
+              <p>Turnkey finished sheets.</p><button class="cta">View</button>
+            </div>
+          </article>
+        </div>
+
+        <script>
+          // Lightweight category toggle for the products dropdown
+          (function () {
+            const list = document.querySelectorAll('.products-list .product-cat');
+            const sets = document.querySelectorAll('.products-set');
+
+            function showSet(name) {
+              sets.forEach(s => {
+                if (s.getAttribute('data-set') === name) {
+                  s.hidden = false;
+                } else {
+                  s.hidden = true;
+                }
+              });
+            }
+
+            document.querySelectorAll('.products-list .product-cat').forEach(btn => {
+              btn.addEventListener('click', () => {
+                document.querySelectorAll('.products-list .product-cat').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                showSet(btn.getAttribute('data-target'));
+              });
+            });
+
+            // ensure default visible
+            const active = document.querySelector('.products-list .product-cat.active') || list[0];
+            if (active) showSet(active.getAttribute('data-target'));
+          })();
+        </script>

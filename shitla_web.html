@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Creative E-commerce Bookstore</title>
+    <style>
+        /* Reset and base */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: #f9f9f9;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            /* max-width: 1200px; */
+            margin: 0 auto;
+            padding: 10px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #d32f2f;
+            letter-spacing: 2px;
+        }
+
+        .search-bar {
+            flex: 1;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 8px 40px 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: #d32f2f;
+            outline: none;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #d32f2f;
+            border: none;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li {
+            font-weight: 600;
+        }
+
+        nav ul li a:hover {
+            color: #d32f2f;
+        }
+
+        .user-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 1.2rem;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .user-icons:hover {
+            color: #d32f2f;
+        }
+
+        /* Main Banner */
+        .main-banner {
+            /* background: url('https://media.istockphoto.com/id/687382048/photo/carton-processing-at-a-factory.jpg?s=612x612&w=0&k=20&c=tXEcXFEx_mNKpabfY93e78sJbXOyocGVr2maxv2OrE0=') center/cover no-repeat; */
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 50px;
+            color: white;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        .main-banner-content {
+            max-width: 500px;
+        }
+
+        .main-banner-content h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .main-banner-content p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            background: #d32f2f;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #b71c1c;
+        }
+
+        /* Section Titles */
+        section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-left: 5px solid #d32f2f;
+            padding-left: 10px;
+            color: #d32f2f;
+        }
+
+        /* Horizontal scroll container */
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: #d32f2f;
+            border-radius: 4px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+            min-width: 180px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgb(0 0 0 / 0.15);
+        }
+
+        .product-card img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 10px 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #222;
+        }
+
+        .product-author {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 8px;
+        }
+
+        .product-rating {
+            color: #fbc02d;
+            font-size: 0.9rem;
+        }
+
+        /* Featured Collections */
+        .featured-collections {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            background: #d32f2f;
+            color: white;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 8px rgb(0 0 0 / 0.15);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .feature-item:hover {
+            background: #b71c1c;
+        }
+
+        /* Publisher Logos */
+        .publisher-logos {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .publisher-logos img {
+            max-height: 50px;
+            filter: grayscale(80%);
+            transition: filter 0.3s;
+            cursor: pointer;
+        }
+
+        .publisher-logos img:hover {
+            filter: grayscale(0%);
+        }
+
+        /* Curated Collections */
+        .curated-collections {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .curated-item {
+            min-width: 220px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .curated-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgb(0 0 0 / 0.15);
+        }
+
+        .curated-item img {
+            height: 140px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .curated-title {
+            padding: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #222;
+        }
+
+        /* Customer Reviews */
+        .customer-reviews {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .review-card {
+            min-width: 180px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgb(0 0 0 / 0.15);
+        }
+
+        .review-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Popular Subjects */
+        .popular-subjects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+            padding: 15px 20px;
+            min-width: 140px;
+            text-align: center;
+            font-weight: 600;
+            color: #d32f2f;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .subject-card:hover {
+            background: #d32f2f;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .main-banner {
+                height: 250px;
+                padding-left: 20px;
+            }
+
+            .main-banner-content h1 {
+                font-size: 2rem;
+            }
+
+            .horizontal-scroll,
+            .curated-collections,
+            .customer-reviews {
+                gap: 10px;
+            }
+
+            .product-card {
+                min-width: 140px;
+            }
+
+            .feature-item {
+                width: 80px;
+                height: 80px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <div class="header-container"
+            style="background: linear-gradient(90deg, #f5f3e7 0%, #e3e6e1 100%); border-radius: 0 0 18px 18px; box-shadow: 0 2px 12px rgba(180,180,140,0.08);">
+            <div class="logo"
+                style="font-family: 'Montserrat', sans-serif; color: #7a5c2e; letter-spacing: 3px; font-size: 2.1rem;">
+                <span style="background: linear-gradient(90deg, #f7e9c6 30%, #e3e6e1 100%); border-radius: 8px;"><img
+                        src="https://shitlapapers.com/wp-content/uploads/2023/05/logo-1.png" alt=""
+                        style="width: 20%; height: 50%;"></span>
+            </div>
+            <div class="search-bar" style="max-width: 340px;">
+                <input type="text" placeholder="Search paper products, brands, SKU..."
+                    style="background: #f7f5ef; border: 1.5px solid #e0d6b9; color: #7a5c2e;" />
+                <button aria-label="Search"
+                    style="background: #e0d6b9; color: #7a5c2e; box-shadow: 0 2px 6px #e0d6b9;">&#128269;</button>
+            </div>
+            <div class="user-icons" title="User Account"
+                style="background: #f7e9c6; border-radius: 50%; padding: 7px 13px; color: #7a5c2e; border: 1.5px solid #e0d6b9; transition: background 0.2s;">
+                &#128100;
+            </div>
+        </div>
+        <nav>
+            <ul class="main-nav"
+                style="background: #f7e9c6; border-radius: 0 0 14px 14px; box-shadow: 0 2px 8px rgba(180,180,140,0.05); padding: 0 10px;">
+                <li><a href="#" style="color: #7a5c2e;">Home</a></li>
+                <li class="has-mega">
+                    <a href="#" style="color: #7a5c2e;">Browse by Subjects</a>
+                    <div class="mega-dropdown" style="background: #fffbe7;">
+                        <div class="mega-col">
+                            <h4>Academic</h4>
+                            <a href="#">Science</a>
+                            <a href="#">Mathematics</a>
+                            <a href="#">Engineering</a>
+                            <a href="#">Medical</a>
+                            <a href="#">Law</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Humanities</h4>
+                            <a href="#">History</a>
+                            <a href="#">Philosophy</a>
+                            <a href="#">Sociology</a>
+                            <a href="#">Political Science</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Business & More</h4>
+                            <a href="#">Business</a>
+                            <a href="#">Economics</a>
+                            <a href="#">Self-Help</a>
+                            <a href="#">Children's Books</a>
+                        </div>
+                        <div class="mega-col">
+                            <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80"
+                                alt="Subjects" style="width:100%;border-radius:8px; box-shadow: 0 2px 8px #e0d6b9;">
+                        </div>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <a href="#" style="color: #7a5c2e;">World Classics</a>
+                    <div class="mega-dropdown" style="background: #f7f5ef;">
+                        <div class="mega-col">
+                            <h4>Authors</h4>
+                            <a href="#">Shakespeare</a>
+                            <a href="#">Tolstoy</a>
+                            <a href="#">Homer</a>
+                            <a href="#">Dostoevsky</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Genres</h4>
+                            <a href="#">Novels</a>
+                            <a href="#">Poetry</a>
+                            <a href="#">Drama</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Special Editions</h4>
+                            <a href="#">Leather Bound</a>
+                            <a href="#">Collector's</a>
+                        </div>
+                        <div class="mega-col">
+                            <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=400&q=80"
+                                alt="Classics" style="width:100%;border-radius:8px; box-shadow: 0 2px 8px #e0d6b9;">
+                        </div>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <a href="#" style="color: #7a5c2e;">Browse by Publisher</a>
+                    <div class="mega-dropdown" style="background: #fffbe7;">
+                        <div class="mega-col">
+                            <h4>Indian Publishers</h4>
+                            <a href="#">Atlantic</a>
+                            <a href="#">Peacock Books</a>
+                            <a href="#">Sage</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4>International</h4>
+                            <a href="#">Wiley</a>
+                            <a href="#">Oxford</a>
+                            <a href="#">Springer</a>
+                            <a href="#">Routledge</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4>More</h4>
+                            <a href="#">Cambridge</a>
+                            <a href="#">Elsevier</a>
+                        </div>
+                        <div class="mega-col">
+                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+                                alt="Publishers" style="width:100%;border-radius:8px; box-shadow: 0 2px 8px #e0d6b9;">
+                        </div>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <a href="#" style="color: #7a5c2e;">Shop by Genre</a>
+                    <div class="mega-dropdown" style="background: #f7f5ef;">
+                        <div class="mega-col">
+                            <h4>Fiction</h4>
+                            <a href="#">Mystery</a>
+                            <a href="#">Romance</a>
+                            <a href="#">Fantasy</a>
+                            <a href="#">Thriller</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Non-Fiction</h4>
+                            <a href="#">Biographies</a>
+                            <a href="#">Memoirs</a>
+                            <a href="#">Travel</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Children & Teens</h4>
+                            <a href="#">Picture Books</a>
+                            <a href="#">Young Adult</a>
+                        </div>
+                        <div class="mega-col">
+                            <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80"
+                                alt="Genres" style="width:100%;border-radius:8px; box-shadow: 0 2px 8px #e0d6b9;">
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#" style="color: #7a5c2e;">Lightning Deals</a></li>
+                <li><a href="#" style="color: #7a5c2e;">B2B Enquiries</a></li>
+
+                <li><a href="#" style="color: #7a5c2e;">Catalogue</a></li>
+            </ul>
+        </nav>
+        <style>
+            .main-nav {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 1.08rem;
+                font-weight: 600;
+                margin: 0;
+                padding: 0 10px;
+                border-bottom: 2px solid #e0d6b9;
+            }
+
+            .main-nav>li {
+                position: relative;
+                padding: 0 8px;
+                border-radius: 8px 8px 0 0;
+                transition: background 0.18s;
+            }
+
+            /* .main-nav > li:hover, .main-nav > li:focus-within {
+                background: #f7f5ef;
+            } */
+            .main-nav>li>a {
+                display: block;
+                padding: 12px 0px 0px 16px;
+                border-radius: 8px 8px 0 0;
+                color: #7a5c2e;
+                transition: color 0.18s, background 0.18s;
+            }
+
+            /* .main-nav > li > a:hover, .main-nav > li > a:focus {
+                color: #bfa14a;
+                background: #fffbe7;
+            } */
+            .main-nav>li.has-mega>a::after {
+                color: #bfa14a;
+            }
+
+            .mega-dropdown {
+                border: 1.5px solid #e0d6b9;
+                box-shadow: 0 8px 32px rgba(180, 180, 140, 0.13);
+            }
+
+            .mega-col a {
+                color: #7a5c2e;
+                font-weight: 500;
+            }
+
+            /* .mega-col a:hover {
+                background: #f7e9c6;
+                color: #bfa14a;
+            } */
+            .mega-col h4 {
+                color: #bfa14a;
+                font-family: 'Montserrat', sans-serif;
+            }
+
+            .user-icons:hover {
+                background: #e0d6b9 !important;
+                color: #bfa14a !important;
+            }
+
+            @media (max-width: 1024px) {
+                .header-container {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 10px;
+                    padding: 10px 8px;
+                }
+
+                .main-nav {
+                    gap: 8px;
+                    font-size: 1rem;
+                    padding: 0 2px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .header-container {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 8px;
+                    padding: 8px 2vw;
+                }
+
+                .logo {
+                    font-size: 1.3rem !important;
+                    text-align: center;
+                }
+
+                .search-bar {
+                    margin: 8px 0;
+                    max-width: 100%;
+                }
+
+                .user-icons {
+                    align-self: flex-end;
+                    margin-bottom: 8px;
+                }
+
+                nav ul.main-nav {
+                    flex-direction: column;
+                    gap: 0;
+                    border-radius: 0 0 14px 14px;
+                    box-shadow: none;
+                    background: #f7e9c6;
+                }
+
+                .main-nav>li {
+                    width: 100%;
+                    border-radius: 0;
+                }
+
+                .main-nav>li>a {
+                    padding: 10px 12px;
+                    border-radius: 0;
+                }
+
+                .mega-dropdown {
+                    position: static;
+                    min-width: 0;
+                    width: 100%;
+                    flex-direction: column;
+                    box-shadow: none;
+                    border-radius: 0;
+                    padding: 10px 0;
+                    gap: 8px;
+                    opacity: 1 !important;
+                    pointer-events: auto !important;
+                    display: none;
+                }
+
+                .main-nav>li:hover .mega-dropdown,
+                .main-nav>li:focus-within .mega-dropdown {
+                    display: block;
+                }
+            }
+        </style>
+    </header>
+    <style>
+        /* Mega Dropdown Styles */
+        .main-nav>li {
+            position: relative;
+        }
+
+        .has-mega>a {
+            position: relative;
+            padding-right: 18px;
+        }
+
+        .has-mega>a::after {
+            content: "▼";
+            font-size: 0.7em;
+            margin-left: 6px;
+            color: #d32f2f;
+            vertical-align: middle;
+        }
+
+        .mega-dropdown {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background: #fff;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.13);
+            border-radius: 10px;
+            padding: 28px 32px 24px 32px;
+            min-width: 650px;
+            z-index: 1001;
+            gap: 32px;
+            display: flex;
+            flex-direction: row;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        .main-nav>li:hover .mega-dropdown,
+        .main-nav>li:focus-within .mega-dropdown {
+            display: flex;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mega-col {
+            min-width: 150px;
+            margin-right: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mega-col h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            color: #d32f2f;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .mega-col a {
+            color: #333;
+            font-size: 0.97rem;
+            padding: 2px 0;
+            border-radius: 4px;
+            transition: background 0.18s, color 0.18s;
+        }
+
+        .mega-col a:hover {
+            background: #fbe9e7;
+            color: #d32f2f;
+        }
+
+        .mega-col img {
+            margin-top: 10px;
+            max-width: 160px;
+            min-width: 120px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        @media (max-width: 1024px) {
+            .mega-dropdown {
+                min-width: 90vw;
+                padding: 18px 8px 18px 8px;
+                gap: 12px;
+            }
+
+            .mega-col img {
+                max-width: 90px;
+                min-width: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul.main-nav {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .main-nav>li {
+                width: 100%;
+            }
+
+            .mega-dropdown {
+                position: static;
+                min-width: 0;
+                width: 100%;
+                flex-direction: column;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 10px 0;
+                gap: 8px;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                display: none;
+            }
+
+            .main-nav>li:hover .mega-dropdown,
+            .main-nav>li:focus-within .mega-dropdown {
+                display: block;
+            }
+        }
+    </style>
+
+    <!-- Carousel Banner Start -->
+    <section class="main-banner" style="padding-left:0; height: 370px; position: relative; overflow: hidden;">
+        <div id="carousel" style="height:100%; width:100%; position:relative;">
+            <div class="carousel-slide active"
+                style="background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat; height:100%; width:100%; position:absolute; top:0; left:0; transition:opacity 0.7s;">
+                <div class="main-banner-content"
+                    style="position: absolute; top: 50%; left: 7%; transform: translateY(-50%); background: rgba(0,0,0,0.45); padding: 30px 40px; border-radius: 12px;">
+                    <h1 style="color:#fff; font-size:2.6rem; margin-bottom:12px;">Premium Paper for Every Purpose</h1>
+                    <p style="color:#fff; font-size:1.2rem; margin-bottom:22px;">From notebooks to art sheets, find the
+                        perfect paper products for your needs.</p>
+                    <button class="btn-primary" style="font-size:1.1rem;">Shop Now</button>
+                </div>
+            </div>
+            <div class="carousel-slide"
+                style="background: url('https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat; height:100%; width:100%; position:absolute; top:0; left:0; opacity:0; transition:opacity 0.7s;">
+                <div class="main-banner-content"
+                    style="position: absolute; top: 50%; left: 7%; transform: translateY(-50%); background: rgba(0,0,0,0.45); padding: 30px 40px; border-radius: 12px;">
+                    <h1 style="color:#fff; font-size:2.6rem; margin-bottom:12px;">Eco-Friendly & Recycled Papers</h1>
+                    <p style="color:#fff; font-size:1.2rem; margin-bottom:22px;">Sustainable choices for your business,
+                        school, and creative projects.</p>
+                    <button class="btn-primary" style="font-size:1.1rem;">Explore Eco Range</button>
+                </div>
+            </div>
+            <div class="carousel-slide"
+                style="background: url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat; height:100%; width:100%; position:absolute; top:0; left:0; opacity:0; transition:opacity 0.7s;">
+                <div class="main-banner-content"
+                    style="position: absolute; top: 50%; left: 7%; transform: translateY(-50%); background: rgba(0,0,0,0.45); padding: 30px 40px; border-radius: 12px;">
+                    <h1 style="color:#fff; font-size:2.6rem; margin-bottom:12px;">Stationery & Office Essentials</h1>
+                    <p style="color:#fff; font-size:1.2rem; margin-bottom:22px;">Shop bestselling diaries, journals, and
+                        writing pads at great prices.</p>
+                    <button class="btn-primary" style="font-size:1.1rem;">Browse Stationery</button>
+                </div>
+            </div>
+            <!-- Carousel Controls -->
+            <button id="carousel-prev" aria-label="Previous"
+                style="position:absolute;top:50%;left:20px;transform:translateY(-50%);background:rgba(0,0,0,0.4);border:none;color:#fff;font-size:2rem;border-radius:50%;width:44px;height:44px;cursor:pointer;z-index:2;">&#10094;</button>
+            <button id="carousel-next" aria-label="Next"
+                style="position:absolute;top:50%;right:20px;transform:translateY(-50%);background:rgba(0,0,0,0.4);border:none;color:#fff;font-size:2rem;border-radius:50%;width:44px;height:44px;cursor:pointer;z-index:2;">&#10095;</button>
+            <!-- Carousel Dots -->
+            <div id="carousel-dots"
+                style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:2;">
+                <span class="carousel-dot active"
+                    style="width:12px;height:12px;background:#fff;opacity:0.85;border-radius:50%;display:inline-block;cursor:pointer;"></span>
+                <span class="carousel-dot"
+                    style="width:12px;height:12px;background:#fff;opacity:0.5;border-radius:50%;display:inline-block;cursor:pointer;"></span>
+                <span class="carousel-dot"
+                    style="width:12px;height:12px;background:#fff;opacity:0.5;border-radius:50%;display:inline-block;cursor:pointer;"></span>
+            </div>
+        </div>
+    </section>
+    <!-- Carousel Banner End -->
+    <script>
+        // Simple Carousel Logic
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let current = 0, timer;
+        function showSlide(idx) {
+            slides.forEach((s, i) => {
+                s.style.opacity = (i === idx) ? '1' : '0';
+                s.classList.toggle('active', i === idx);
+                dots[i].classList.toggle('active', i === idx);
+                dots[i].style.opacity = (i === idx) ? '0.85' : '0.5';
+            });
+            current = idx;
+        }
+        function nextSlide() {
+            showSlide((current + 1) % slides.length);
+        }
+        function prevSlide() {
+            showSlide((current - 1 + slides.length) % slides.length);
+        }
+        document.getElementById('carousel-next').onclick = () => { nextSlide(); resetTimer(); };
+        document.getElementById('carousel-prev').onclick = () => { prevSlide(); resetTimer(); };
+        dots.forEach((dot, i) => {
+            dot.onclick = () => { showSlide(i); resetTimer(); };
+        });
+        function resetTimer() {
+            clearInterval(timer);
+            timer = setInterval(nextSlide, 5000);
+        }
+        timer = setInterval(nextSlide, 5000);
+        // Responsive: adjust banner height on mobile
+        window.addEventListener('resize', () => {
+            document.querySelector('.main-banner').style.height = window.innerWidth < 600 ? '220px' : '370px';
+        });
+    </script>
+    <style>
+        @media (max-width: 768px) {
+            .main-banner {
+                height: 220px !important;
+                padding-left: 0 !important;
+            }
+
+            .main-banner-content {
+                padding: 18px 12px !important;
+                left: 3% !important;
+                max-width: 90vw;
+            }
+
+            .main-banner-content h1 {
+                font-size: 1.3rem !important;
+            }
+
+            .main-banner-content p {
+                font-size: 0.95rem !important;
+            }
+
+            #carousel-prev,
+            #carousel-next {
+                width: 34px !important;
+                height: 34px !important;
+                font-size: 1.3rem !important;
+            }
+
+            #carousel-dots span {
+                width: 9px !important;
+                height: 9px !important;
+            }
+        }
+    </style>
+
+    <section>
+        <h2>The Ultimate Comic Collection</h2>
+        <div class="horizontal-scroll">
+            <div class="product-card">
+                <img src="https://media.istockphoto.com/id/687382048/photo/carton-processing-at-a-factory.jpg?s=612x612&w=0&k=20&c=tXEcXFEx_mNKpabfY93e78sJbXOyocGVr2maxv2OrE0="
+                    alt="Comic Book 1" />
+                <div class="product-info">
+                    <div class="product-title">Spider-Man: Homecoming</div>
+                    <div class="product-author">Stan Lee</div>
+                    <div class="product-price">$12.99</div>
+                    <div class="product-rating">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images-na.ssl-images-amazon.com/images/I/81WcnNQ-TBL.jpg" alt="Comic Book 2" />
+                <div class="product-info">
+                    <div class="product-title">Batman: The Dark Knight</div>
+                    <div class="product-author">Frank Miller</div>
+                    <div class="product-price">$14.99</div>
+                    <div class="product-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images-na.ssl-images-amazon.com/images/I/91zg0X9QJ-L.jpg" alt="Comic Book 3" />
+                <div class="product-info">
+                    <div class="product-title">X-Men: Days of Future Past</div>
+                    <div class="product-author">Chris Claremont</div>
+                    <div class="product-price">$11.99</div>
+                    <div class="product-rating">&#9733;&#9733;&#9733;&#9734;&#9734;</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Featured Collections</h2>
+        <div class="featured-collections">
+            <div class="feature-item">Bestsellers</div>
+            <div class="feature-item">New Arrivals</div>
+            <div class="feature-item">Award Winners</div>
+            <div class="feature-item">Staff Picks</div>
+            <div class="feature-item">Classics</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Shop by Publisher</h2>
+        <div class="publisher-logos">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Peacock_logo.svg/1200px-Peacock_logo.svg.png"
+                alt="Peacock Books" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Wiley_logo.svg/1200px-Wiley_logo.svg.png"
+                alt="Wiley" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Oxford_University_Press_logo.svg/1200px-Oxford_University_Press_logo.svg.png"
+                alt="Oxford University Press" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Springer_logo.svg/1200px-Springer_logo.svg.png"
+                alt="Springer" />
+        </div>
+    </section>
+
+    <section>
+        <h2>International Booker Prize 2025 Books</h2>
+        <div class="horizontal-scroll">
+            <div class="product-card">
+                <img src="https://images-na.ssl-images-amazon.com/images/I/81eB+7+CkUL.jpg" alt="Book 1" />
+                <div class="product-info">
+                    <div class="product-title">Shuggie Bain</div>
+                    <div class="product-author">Douglas Stuart</div>
+                    <div class="product-price">$16.99</div>
+                    <div class="product-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images-na.ssl-images-amazon.com/images/I/71KilybDOoL.jpg" alt="Book 2" />
+                <div class="product-info">
+                    <div class="product-title">The Night Watchman</div>
+                    <div class="product-author">Louise Erdrich</div>
+                    <div class="product-price">$14.99</div>
+                    <div class="product-rating">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images-na.ssl-images-amazon.com/images/I/81WojUxbbFL.jpg" alt="Book 3" />
+                <div class="product-info">
+                    <div class="product-title">The Overstory</div>
+                    <div class="product-author">Richard Powers</div>
+                    <div class="product-price">$18.99</div>
+                    <div class="product-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Customer Reviews</h2>
+        <div class="customer-reviews">
+            <div class="review-card">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Customer 1" />
+                <p class="review-text">"Amazing selection and fast delivery! Highly recommend."</p>
+            </div>
+            <div class="review-card">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Customer 2" />
+                <p class="review-text">"Great prices and excellent customer service."</p>
+            </div>
+            <div class="review-card">
+                <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Customer 3" />
+                <p class="review-text">"I found all the books I wanted and more. Fantastic site!"</p>
+            </div>
+            <div class="review-card">
+                <img src="https://randomuser.me/api/portraits/men/33.jpg" alt="Customer 4" />
+                <p class="review-text">"User-friendly and beautiful design. Love it!"</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Popular Subjects</h2>
+        <div class="popular-subjects">
+            <div class="subject-card">Fiction</div>
+            <div class="subject-card">Non-Fiction</div>
+            <div class="subject-card">Science</div>
+            <div class="subject-card">History</div>
+            <div class="subject-card">Philosophy</div>
+            <div class="subject-card">Business</div>
+            <div class="subject-card">Self-Help</div>
+            <div class="subject-card">Children's Books</div>
+        </div>
+    </section>
+
+    <footer style="text-align:center; padding:20px; background:#eee; margin-top:40px;">
+        &copy; 2024 Creative E-commerce Bookstore. All rights reserved.
+    </footer>
+</body>
+
+</html>

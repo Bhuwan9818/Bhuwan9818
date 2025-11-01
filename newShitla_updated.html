@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Think PAPER Think SHITLA</title>
+  <style>
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    }
+    body {
+      background: linear-gradient(120deg, #f9f6f1 0%, #e6dfd5 100%);
+      color: #4a3c2b;
+      font-size: 17px;
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    a {
+      color: #8b5e3c;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: #5a3e1b;
+    }
+    h1, h2, h3, h4 {
+      color: #5a3e1b;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    h1 { font-size: 3.2rem; }
+    h2 { font-size: 2.4rem; }
+    h3 { font-size: 1.7rem; }
+    h4 { font-size: 1.2rem; }
+    p {
+      margin-bottom: 1.1em;
+      color: #6b5841;
+    }
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    header.hero {
+      background: linear-gradient(120deg, #a67c52 60%, #d9c7a1 100%);
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-left: 5vw;
+      color: #3a2e1f;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: 60px;
+      border-bottom-right-radius: 60px;
+      box-shadow: 0 8px 32px rgba(101, 67, 33, 0.12);
+    }
+    header.hero::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 40vw;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') no-repeat center right/cover;
+      opacity: 0.3;
+      z-index: 0;
+      border-bottom-right-radius: 60px;
+    }
+    header.hero > * {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+    }
+    header.hero h1 {
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 12px rgba(58,46,31,0.3);
+    }
+    header.hero p {
+      font-size: 1.3rem;
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+    header.hero button {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      background: linear-gradient(90deg, #8b5e3c 60%, #d9c7a1 100%);
+      border: 2px solid #5a3e1b;
+      border-radius: 30px;
+      color: #3a2e1f;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(139, 94, 60, 0.18);
+      transition: background 0.3s, transform 0.3s;
+      opacity: 0;
+    }
+    header.hero button:hover {
+      background: linear-gradient(90deg, #5a3e1b 60%, #8b5e3c 100%);
+      color: #f9f6f1;
+      transform: scale(1.07);
+    }
+
+    /* About Section */
+    section.about {
+      background: #f9f6f1;
+      margin: 3rem auto;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(101, 67, 33, 0.07);
+      padding: 3.5rem 0;
+      text-align: center;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+    }
+    section.about .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+      align-items: center;
+      margin-top: 2rem;
+      width: 90%;
+    }
+    section.about .about-content img {
+      max-width: 400px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(101, 67, 33, 0.09);
+      transition: transform 0.3s;
+    }
+    section.about .about-content img:hover {
+      transform: scale(1.04);
+    }
+    section.about .about-text {
+      flex: 1 1 350px;
+      text-align: left;
+      color: #4a3c2b;
+      font-size: 1.08rem;
+    }
+    section.about h2 {
+      color: #8b5e3c;
+      margin-bottom: 0.7rem;
+    }
+    section.about p.subtitle {
+      color: #a67c52;
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Clients Section */
+    section.clients {
+      background: linear-gradient(90deg, #e6dfd5 60%, #d9c7a1 100%);
+      border-radius: 18px;
+      margin: 3rem auto;
+      padding: 2.5rem 0;
+      box-shadow: 0 4px 24px rgba(101, 67, 33, 0.07);
+      max-width: 1100px;
+      text-align: center;
+      opacity: 0;
+    }
+    section.clients h3 {
+      color: #8b5e3c;
+      margin-bottom: 1.5rem;
+    }
+    section.clients .logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+      align-items: center;
+    }
+    section.clients .logos img {
+      max-height: 60px;
+      filter: grayscale(80%) brightness(1.1);
+      transition: filter 0.3s, transform 0.3s;
+      border-radius: 8px;
+      background: #f9f6f1;
+      box-shadow: 0 2px 8px rgba(101, 67, 33, 0.07);
+    }
+    section.clients .logos img:hover {
+      filter: none;
+      transform: scale(1.08);
+    }
+
+    /* Stats Section */
+    section.stats {
+      background: #f9f6f1;
+      border-radius: 18px;
+      margin: 3rem auto;
+      padding: 2.5rem 0;
+      box-shadow: 0 4px 24px rgba(101, 67, 33, 0.07);
+      max-width: 900px;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+    }
+    section.stats .stat {
+      background: linear-gradient(120deg, #d9c7a1 60%, #f0e6d2 100%);
+      color: #8b5e3c;
+      padding: 1.2rem 2rem;
+      border-radius: 14px;
+      flex: 1 1 180px;
+      box-shadow: 0 6px 18px rgba(101, 67, 33, 0.09);
+      transition: background 0.3s, transform 0.3s;
+      text-align: left;
+      min-width: 180px;
+    }
+    section.stats .stat:hover {
+      background: linear-gradient(120deg, #a67c52 60%, #d9c7a1 100%);
+      color: #3a2e1f;
+      transform: scale(1.04);
+    }
+    section.stats .stat label {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    section.stats .stat select {
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      background: #f0e6d2;
+      color: #8b5e3c;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      transition: background 0.2s;
+    }
+    section.stats .stat select:hover {
+      background: #d9c7a1;
+    }
+    section.stats .stat small {
+      color: #6b5841;
+      font-size: 0.95rem;
+    }
+
+    /* Industries Section */
+    section.industries {
+      padding: 4rem 0;
+      max-width: 1200px;
+      margin: 3rem auto;
+      opacity: 0;
+    }
+    section.industries h2 {
+      text-align: center;
+      color: #8b5e3c;
+      margin-bottom: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+    }
+    section.industries .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    section.industries .card {
+      background: #f9f6f1;
+      border-radius: 14px;
+      box-shadow: 0 8px 32px rgba(101, 67, 33, 0.08);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+      min-height: 340px;
+      opacity: 0;
+    }
+    section.industries .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 16px 40px rgba(101, 67, 33, 0.13);
+    }
+    section.industries .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(101, 67, 33, 0.07);
+    }
+    section.industries .card h4 {
+      color: #a67c52;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    section.industries .card p {
+      font-size: 1rem;
+      color: #6b5841;
+      line-height: 1.5;
+    }
+
+    /* Products Section */
+    section.products {
+      background: linear-gradient(120deg, #d9c7a1 60%, #f0e6d2 100%);
+      border-radius: 18px;
+      margin: 3rem auto;
+      padding: 4rem 0;
+      box-shadow: 0 8px 32px rgba(101, 67, 33, 0.07);
+      max-width: 1200px;
+      opacity: 0;
+    }
+    section.products h2 {
+      text-align: center;

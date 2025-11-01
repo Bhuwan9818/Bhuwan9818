@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shitla E-commerce</title>
+  <!-- <link rel="preconnect" href="https://fonts.googleapis.com"> -->
+  <link rel="stylesheet" href="shitla.css">
+
+  <style>
+    /* Reset and base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: #007bff;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #0056b3;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background-color: #fff;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0px 0px 0px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #d32f2f;
+      letter-spacing: 2px;
+      display: flex;
+      gap: 2px;
+    }
+
+    .search-bar {
+      flex-grow: 1;
+      margin: 0 20px;
+      position: relative;
+      max-width: 50rem;
+    }
+
+    .search-bar input[type="text"] {
+      width: 100%;
+      padding: 8px 40px 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .search-bar input[type="text"]:focus {
+      border-color: #d32f2f;
+      outline: none;
+    }
+
+    .search-bar button {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #d32f2f;
+      font-size: 1.2rem;
+    }
+
+    nav {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: #555;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #d32f2f;
+      color: #fff;
+    }
+
+    /* Banner */
+    .banner {
+      margin: 20px 0;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .banner-content {
+      position: absolute;
+      top: 20%;
+      left: 10%;
+      color: #fff;
+      max-width: 400px;
+      background: rgba(211, 47, 47, 0.8);
+      padding: 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Section Titles */
+    h2.section-title {
+      font-size: 1.6rem;
+      margin: 30px 0 15px 0;
+      border-left: 5px solid #d32f2f;
+      padding-left: 10px;
+      color: #d32f2f;
+    }
+
+    .section-title {
+      line-height: 1.2;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 12px 15px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .category-opt {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      /* background: white; */
+      border-radius: 10px;
+    }
+
+    .category-opt h6 {
+      font-size: .8rem;
+      color: #333;
+      font-family: 'ohh2', sans-serif;
+      /* text-align: center; */
+    }
+
+    .dropdown-section-right {
+      overflow-y: auto;
+      position: relative;
+      padding-right: 10px;
+    }
+
+    .product-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #222;
+    }
+
+    .product-author {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 8px;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: #d32f2f;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .dropdown-1 {
+      display: none;
+    }
+
+    .dropdown-1 {
+      display: grid;
+      height: 300px;
+      grid-template-columns: .5fr 1.6fr;
+      grid-template-rows: auto;
+      overflow-x: hidden;
+    }
+
+    .btn-buy {
+      background-color: #d32f2f;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      align-self: flex-start;
+    }
+
+    .btn-buy:hover {
+      background-color: #b71c1c;
+    }
+
+    /* Publisher Logos */
+    .publishers {
+      margin: 40px 0;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .imageOfCategory1 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-template-rows: auto;
+      gap: 15px 30px;
+      overflow-y: auto;
+      position: absolute;
+      /* flex-wrap: nowrap; */
+      position: sticky;
+      top: 0px;
+    }
+
+    .imageOfCategory1 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dropdown-11 {
+      overflow-y: auto;
+    }
+
+    .dropdown-11 ul li a {
+      cursor: pointer;
+    }
+
+    .firstSet {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .secondSet,
+    .thirdSet,
+    .fourthSet,
+    .fifthSet,
+    .sixthSet,
+    .seventhSet,
+    .eightSet,
+    .ninthSet,
+    .tenthSet,
+    .eleventhSet,
+    .twelthSet,
+    .thirteenthSet,
+    .fourteenthSet,
+    .fifteenthSet,
+    .sixteenthSet {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .horizontalLine {
+      height: auto;
+      width: 2px;
+      background-color: #000000;
+      /* margin-top: 20px; */
+    }
+
+    .publisher-logo {
+      max-height: 50px;
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: filter 0.3s ease, opacity 0.3s ease;
+      cursor: pointer;
+    }
+
+    .tagLine {
+      display: flex;
+      flex-direction: column;
+      /* gap: ; */
+      justify-content: center;
+      align-items: center;
+      letter-spacing: 0px;
+    }
+
+    .tagLine p {
+      font-size: 15px;
+      font-weight: 600;
+      font-family: "ohhh3", sans-serif;
+    }
+
+    .publisher-logo:hover {
+      filter: none;
+      opacity: 1;
+    }
+
+    .categoryImgDiv {
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+      border-radius: 5px;
+    }
+
+    .categoryImgDiv1 {
+      width: 100%;
+      height: 130px;
+      overflow: hidden;
+      border-radius: 5px;
+    }
+
+    .categoryImgDiv1 img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
+
+    /* Customer Reviews */
+    .reviews {
+      margin: 40px 0;
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .review-card {
+      min-width: 150px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .logo-span {
+      width: 70px;
+    }
+
+    .review-photo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 10px auto;
+      border: 3px solid #d32f2f;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .review-name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #d32f2f;
+    }
+
+    .section2-image {
+      /* width: 400px; */
+      height: auto;
+
+    }
+
+    .section2-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .section2-right h1 {
+      font-size: 2.6rem;
+      color: #c0905e;
+    }
+
+    .section2-right a {
+      text-decoration: none;
+      color: black;
+    }
+
+    .section2-right button {
+      padding: 10px 15px;
+      background-color: #d3ac80;
+      border: none;
+      border-radius: 5px;
+      font-weight: 700;
+      font-family: "ohhh2", sans-serif;
+      cursor: pointer;
+    }
+
+    .section2-right p {
+      font-size: 1rem;
+      color: #555;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .section2-div {
+      /* display: flex; */
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+
+      justify-content: center;
+      margin-bottom: 40px;
+      gap: 30px;
+      padding: 30px 0px;
+    }
+
+    .section2-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Popular Subjects */
+    .popular-subjects {
+      margin: 40px 0 60px 0;
+    }
+
+    .popular-subjects p {
+      max-width: 900px;
+      margin: 10px auto 0 auto;
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .banner-content {
+        position: static;
+        background: #d32f2f;
+        margin: 15px;
+        border-radius: 10px;
+        box-shadow: none;
+        max-width: none;
+        font-size: 1.2rem;
+        text-align: center;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .reviews {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+    integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"
+    integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <header>
+    <div class="container header-top">
+      <div class="logo"
+        style="font-family: 'Montserrat', sans-serif; color: #7a5c2e; letter-spacing: 3px; font-size: 2.1rem;">
+        <span style="border-radius: 8px;" class="logo-span"><img
+            src="https://shitlapapers.com/wp-content/uploads/2023/05/logo-1.png" alt=""
+            style="width: 100%; height: 100%;"></span>
+        <div class="tagLine">
+          <p>Think Paper</p>
+          <p>Think Shitla</p>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search for products, papers etc.." />
+        <button aria-label="Search">&#128269;</button>
+      </div>
+      <div class="nav-right">
+        <!-- <div>
+          <a href="#" style="display: flex; align-items: center; gap: 6px; color: #d32f2f; font-weight: 700; font-size: 1.2rem; background: #f7e9c6; border-radius: 50px; padding: 7px 16px 7px 12px; box-shadow: 0 2px 8px rgba(211,47,47,0.07); transition: background 0.2s;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#d32f2f" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle;">
+              <path d="M7 18c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm10 0c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm-12.293-2.707a1 1 0 0 1-.207-1.09l2.5-7A1 1 0 0 1 7 6h12a1 1 0 0 1 .96 1.273l-2 7A1 1 0 0 1 17 15H7.42l-.72 2H19a1 1 0 1 1 0 2H6a1 1 0 0 1-.707-1.707zM8.42 13h7.16l1.43-5H7.87l-1.45 5z"/>
+            </svg>
+            <span style=" color:#e61212;  padding:2px 7px; font-size:0.95rem; font-weight:600; margin-left:2px;">0</span>
+          </a>
+        </div> -->
+        <div>
+          <img src="img/cart.svg" alt="">
+        </div>
+        <div>
+          <button
+            style="background:#d32f2f; color:#fff; border:none; padding:8px 16px; border-radius:20px; cursor:pointer; font-weight:600; transition:background-color 0.3s ease;">
+            Login
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <nav class="container mega-nav enhanced-nav">
+      <div class="nav-links">
+        <div class="nav-item nav-home" data-dropdown="home">
+          <a href="#"> Home</a>
+        </div>
+        <div class="nav-item nav-books" data-dropdown="products">
+          <a href="#"> products</a>
+        </div>
+        <div class="nav-item nav-authors" data-dropdown="authors">
+          <a href="#"> Authors</a>
+        </div>
+        <div class="nav-item nav-subjects" data-dropdown="subjects">
+          <a href="#"> Subjects</a>
+        </div>
+        <div class="nav-item nav-offers" data-dropdown="offers">
+          <a href="#">Offers</a>
+        </div>
+        <div class="nav-item nav-contact" data-dropdown="contact">
+          <a href="#"> Contact</a>
+        </div>
+      </div>
+      <!-- All dropdowns rendered at nav level, absolutely positioned -->
+      <div class="mega-dropdowns">
+        <div class="mega-dropdown dropdown-1" data-dropdown="products">
+          <div class="dropdown-section dropdown-11">
+            <style>
+              /* Scoped styles for the improved dropdown list */
+              .dropdown-11 {
+                padding: 8px 14px;
+                max-width: 680px;
+              }
+
+              .dropdown-11 .cat-list {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(220px, 1fr));
+                gap: 10px 18px;
+                list-style: none;
+                padding: 6px;
+                margin: 0;
+              }
+
+              .dropdown-11 .cat-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 12px;
+                border-radius: 8px;
+                transition: background 0.14s ease, transform 0.08s ease, box-shadow 0.12s ease;
+                color: #25303b;
+                font-weight: 600;
+                font-size: 0.96rem;
+                background: linear-gradient(180deg, rgb(255 255 255 / 2%), rgb(250 250 250 / 15%));
+                border: 1px solid rgba(16, 24, 32, 0.04);
+                box-shadow: 0 1px 0 rgba(16, 24, 32, 0.02);
+              }
+
+              .img-cont {
+                padding: 0px 5px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+              }
+
+
+              .dropdown-11 .cat-item:hover {
+                background: rgba(211, 47, 47, 0.06);
+                /* transform: translateY(-2px); */
+                box-shadow: 4px 4px 9px 0px rgb(16 24 32 / 26%);
+                cursor: pointer;
+                scale: 1.01;
+              }
+
+              .dropdown-11 .cat-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 6px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(211, 47, 47, 0.08);
+                color: #d32f2f;
+                flex-shrink: 0;
+                font-size: 16px;
+              }
+
+              .dropdown-11 .cat-label {
+                flex: 1;
+              }
+
+              .dropdown-11 .cat-arrow {
+                color: #8a8f95;
+                font-size: 14px;
+                opacity: 0.9;
+              }
+
+              /* Responsive: single column on small screens */
+              @media (max-width: 720px) {
+                .dropdown-11 .cat-list {
+                  grid-template-columns: 1fr;
+                  gap: 8px;
+                }
+              }
+            </style>
+
+            <ul class="cat-list" aria-label="Product categories">
+              <li>
+                <a class="cat-item btn-1" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>📦</span> -->
+                  <span class="cat-label">Corrugation Industry</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-2" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>📐</span> -->
+                  <span class="cat-label">Mono Cartons</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-3" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>⚙️</span> -->
+                  <span class="cat-label">Core Industry</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-4" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>👜</span> -->
+                  <span class="cat-label">Carry Bags / Envelopes</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-5" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🧱</span> -->
+                  <span class="cat-label">Cements / E-commerce</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-6" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🎁</span> -->
+                  <span class="cat-label">Luxury Packaging</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-7" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🧩</span> -->
+                  <span class="cat-label">Laminate Industry</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-8" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🧻</span> -->
+                  <span class="cat-label">MG Papers</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-9" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🗞️</span> -->
+                  <span class="cat-label">Newspapers</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-10" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🍱</span> -->
+                  <span class="cat-label">Food Industry</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-11" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🥤</span> -->
+                  <span class="cat-label">Cups Industry</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-12" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🖨️</span> -->
+                  <span class="cat-label">Printing Industry</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-13" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>💄</span> -->
+                  <span class="cat-label">Cosmetic Industry</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-14" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🧴</span> -->
+                  <span class="cat-label">Tissues</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-15" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🔒</span> -->
+                  <span class="cat-label">Barrier Coated Paper</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+
+              <li>
+                <a class="cat-item btn-16" href="#">
+                  <!-- <span class="cat-icon" aria-hidden>🏷️</span> -->
+                  <span class="cat-label">Finished Paper</span>
+                  <span class="cat-arrow" aria-hidden>›</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <!-- <div class="horizontalLine"></div> -->
+          <div class="dropdown-section-right">
+            <div class="firstSet">
+              <div>
+                <h2>Corrugation Industry</h2>
+              </div>
+              <div class="imageOfCategory1">
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/06/Kraft-Liner-Board.webp" alt="">
+                  </div>
+                  <div class="img-cont">
+                    <div>
+                      <h6>Kraft Liner Board (KLB)</h6>
+                      <div>
+                        <!-- <button class="btn-buy">view</button> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/06/Virgin-Top-Liner.webp" alt="">
+
+                  </div>
+                  <div class="img-cont">
+                    <h6>
+                      Virgin Top Liner</h6>
+                    <!-- <button class="btn-buy">view</button> -->
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/06/Semi-Chemical-Fluting-Medium.webp"
+                      alt="">
+                  </div>
+                  <div class="img-cont">
+                    <h6>
+                      Semi Chemical Fluting Medium</h6>
+                    <!-- <button class="btn-buy">view</button> -->
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/06/High-RCT-Paper.webp" alt="">
+                  </div>
+                  <div class="img-cont">
+                    <h6>
+                      High RCT Paper</h6>
+                    <!-- <button class="btn-buy">view</button> -->
+                  </div>
+                </div>
+                <!-- <div>
+                <img src="https://shitlapapers.com/wp-content/uploads/2024/06/High-RCT-Paper.webp"
+                  style="width: 150px; height: 100px;" alt="">
+              </div> -->
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp" alt="">
+                  </div>
+                  <div class="img-cont">
+                    <h6>
+                      White Kraft Liner</h6>
+                    <!-- <button class="btn-buy">view</button> -->
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/06/Fluting-Medium-Semi-Kraft.webp"
+                      alt="">
+                  </div>
+                  <div class="img-cont">
+                    <h6>
+                      Fluting Medium/Semi Kraft</h6>
+                    <!-- <button class="btn-buy">view</button> -->
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp" alt="">
+                  </div>
+                  <div class="img-cont">
+                    <h6>
+                      White Kraft Liner</h6>
+                    <!-- <button class="btn-buy">view</button> -->
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="secondSet">
+              <div>
+                <h2>Mono Cartons</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/duplex-boards.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>Duplex Boards</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/Food-Boards-SBS-FBB.webp" alt="">
+
+                  </div>
+                  <div>
+                    <h6>Food Boards (SBS/FBB)</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/Coated-Boards.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>Coated Boards</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="thirdSet">
+              <div>
+                <h2>Core Industry</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/BF-Based-Kraft-Boards.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      BF Based Kraft Board</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/Ply-Bond-Boards.webp" alt="">
+
+                  </div>
+                  <div>
+                    <h6>PLY Bond Boards</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/Grey-Boards.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Grey Boards</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fourthSet">
+              <div>
+                <h2>Carry Bags/Envelopes</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/MG-Carry-Bag-Kraft-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      MG Carry Bag Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/MF-Carry-Bag-Kraft-Paper.webp" alt="">
+
+                  </div>
+                  <div>
+                    <h6>MF Carry Bag Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/Saffron-Carry-Bag-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Saffron Carry Bag Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/MG-Ribbed-Kraft-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      MG Ribbed Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/Rope-Paper-Hi-Tensile.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+
+                      Rope Paper ( Hi Tensile)</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/Bleached-Kraft-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Bleached Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/07/Black-Kraft-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Black Kraft Paper</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fifthSet">
+              <div>
+                <h2>Cement Bags / E-commerce</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Unbleached-Sack-Kraft.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Unbleached Sack Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Bleached-Sack-Kraft.webp" alt="">
+
+                  </div>
+                  <div>
+                    <h6>Bleached Sack Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/08/Indian-Unbleached-Recycled-Sack-Kraft.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Indian Unbleached Recycled Sack Kraft Paper</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sixthSet">
+              <div>
+                <h2>Luxury Packaging</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/08/Kappa-Paper-Board-Kappa-Board-Rigid-Boxes-1.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Rigid Boxes/ Kappa Board</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="seventhSet">
+              <div>
+                <h2>Laminate Industry</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Regular-Absorbent-Kraft-Paper.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Regular Absorbent Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Gold-Absorbent-Kraft-Paper.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Gold Absorbent Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Premium-Absorbent-Kraft-Paper.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Premium Absorbent Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Laminate-Seperator.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Laminate Seperator</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="eightSet">
+              <div>
+                <h2>MG Papers</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Unbleached-MG-Kraft-Paper.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Unbleached MG Kraft Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Sublimation-Base-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Sublimation Base Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/MG-Poster-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      MG Poster Paper</h6>
+                  </div>
+                </div>
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/High-Gloss-Bleach-Kraft-Paper.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      High Gloss Bleach Kraft Paper</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ninthSet">
+              <div>
+                <h2>Newspaper</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Virgin-News-Print-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Virgin News Print Paper</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Recycled-News-Print-Paper.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Recycled News Print Paper</h6>
+                  </div>
+                </div>
+
+                <!-- <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Unbleached-MG-Kraft-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                     Unbleached MG Kraft Paper</h6>
+                  </div>
+                </div> -->
+              </div>
+            </div>
+
+            <div class="tenthSet">
+              <div>
+                <h2>Food Industry</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Sandwich-Wrapping-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Sandwich Wrapping Paper</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Oil-and-Grease-Proof-Paper-OGR.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Oil and Grease Proof Paper (OGR Paper)</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Baking-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Baking Paper</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Bu-er-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Butter Paper</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Parchment-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Parchment Paper</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Poly-Coated-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Poly Coated Paper</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/08/FoilPaper-with-Honey-comb-air-pocket-technology.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Foil + Paper (With Honey Comb Air Pocket Technology)</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Water-Based-Coated-Paper-No-Poly.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Water Based Coated Paper (No Poly)</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/3-Ply-Paper-foil-Poly-Paper.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      3 Ply Paper (Foil + Poly + Paper)</h6>
+                  </div>
+                </div>
+
+                <!-- <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/08/Poly-Coated-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                     Poly Coated Paper</h6>
+                  </div>
+                </div> -->
+              </div>
+            </div>
+
+            <div class="eleventhSet">
+              <div>
+                <h2>Cups Industry</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/04/Brown-Food-Boards-for-Burger-Box-Food.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Brown (Food Boards) for Burger Box, Food</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/09/Brown-Cup-Boards.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Brown Cup Boards</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/09/White-Cup-Stock.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      White Cup Stock</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/09/Pe-Coated-Cup-Board.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Pe Coated Cup Board</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/09/Water-Based-Coated-Boards-for-Cups-Heat-Sealable.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Water Based Coated Boards for Cups (Heat Sealable)</h6>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="twelthSet">
+              <div>
+                <h2>Printing Industry</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/09/Maplitho-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Maplitho Paper</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/09/A4-Copier-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      A4 Copier Paper</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/09/Coloured-Writing-Printing-Paper.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Coloured Writing Printing Paper</h6>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="thirteenthSet">
+              <div>
+                <h2>Cosmetic Industry</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Ivory-Kraft.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Ivory Kraft (Flute Paper)</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Black-Kraft.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Black Kraft (Flute Paper)</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/10/Sti-ner-Paper-Soap-Paper-Soap-Cover.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Stiffner Paper (Soap Paper/Soap Cover)</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Wedding-Card-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Wedding Card Paper</h6>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="fourteenthSet">
+              <div>
+                <h2>Tissue</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/soft-tissue.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Soft Tissue</h6>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="fifteenthSet">
+              <div>
+                <h2>Barrier Coated Papers</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/PE-Coated-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      PE Coated Facility</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Barrier-Coated-Paper.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Barrier Coated Facility</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Heat-Sealable-Coatings.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Heat Sealable Coatings</h6>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="sixteenthSet">
+              <div>
+                <h2>Finished Products</h2>
+              </div>
+              <div class="imageOfCategory1 ">
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Food-Wrapping-Paper-Customized.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Food Wrapping Paper (Customized)</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/10/Customized-Sandwich-Wrapping-Sheet.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Customized Sandwich Wrapping Sheet</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/10/Baking-Paper-Sheets-Parchment-Sheets-Carton-Packing.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Baking Paper Sheets/ Parchment Sheets (Carton Packing)</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Paper-Foil-Sheets-Carton-Packing.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Paper + Foil Sheets (Carton Packing)</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/10/Baggase-Based-Disposable-Crockery.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Baggase Based Disposable Crockery</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img
+                      src="https://shitlapapers.com/wp-content/uploads/2024/10/Carry-Bags-V-Bottom-Square-Bottom-Handle-Bags.webp"
+                      alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Carry Bags – V Bottom/ Square Bottom/ Handle Bags</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Mailer-Bags.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Mailer Bags</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Food-Containers.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Food Containers</h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/cups.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Cups
+                    </h6>
+                  </div>
+                </div>
+
+                <div class="category-opt">
+                  <div class="categoryImgDiv1">
+                    <img src="https://shitlapapers.com/wp-content/uploads/2024/10/Soup-Bowls.webp" alt="">
+                  </div>
+                  <div>
+                    <h6>
+                      Soup Bowls</h6>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mega-dropdown" data-dropdown="authors">
+          <div class="dropdown-section">
+            <h4>Popular Authors</h4>
+            <ul>
+              <li><a href="#">Author A</a></li>
+              <li><a href="#">Author B</a></li>
+              <li><a href="#">Author C</a></li>
+            </ul>
+          </div>
+          <div class="dropdown-section">
+            <h4>Genres</h4>
+            <ul>
+              <li><a href="#">Mystery</a></li>
+              <li><a href="#">Romance</a></li>
+              <li><a href="#">Sci-Fi</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mega-dropdown" data-dropdown="subjects">
+          <div class="dropdown-section">
+            <h4>Subjects</h4>
+            <ul>
+              <li><a href="#">Science</a></li>
+              <li><a href="#">History</a></li>
+              <li><a href="#">Business</a></li>
+              <li><a href="#">Art</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mega-dropdown" data-dropdown="offers">
+          <div class="dropdown-section">
+            <h4>Deals</h4>
+            <ul>
+              <li><a href="#">Today's Deals</a></li>
+              <li><a href="#">Clearance</a></li>
+              <li><a href="#">Bundles</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mega-dropdown" data-dropdown="contact">
+          <div class="dropdown-section">
+            <h4>Get in Touch</h4>
+            <ul>
+              <li><a href="#">Customer Service</a></li>
+              <li><a href="#">Support</a></li>
+              <li><a href="#">Feedback</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
+    </nav>
+    <style>
+      :root {
+        --paper-bg: #f7f3e9;
+        --paper-accent: #e3e6e1;
+        --paper-accent-new: #e3e6e166;
+        --brand-red: #d32f2f;
+        --brand-gold: #c9a14a;
+        --brand-green: #7bb661;
+        --brand-blue: #4a90e2;
+        --brand-brown: #7a5c2e;
+        --nav-shadow: 0 4px 18px rgba(200, 180, 120, 0.08);
+      }
+
+      .enhanced-nav {
+        background: linear-gradient(90deg, var(--paper-bg) 60%, var(--paper-accent) 100%);
+        border-radius: 12px;
+        box-shadow: var(--nav-shadow);
+        margin-top: 18px;
+        padding: 0 18px;
+        min-height: 56px;
+        transition: box-shadow 0.3s;
+        position: relative;
+        border-bottom-left-radius: 0px;
+        border-bottom-right-radius: 0px;
+      }
+
+      .enhanced-nav .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+        width: 100%;
+      }
+
+      .enhanced-nav .nav-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        transition: transform 0.2s;
+      }
+
+      .enhanced-nav .nav-item>a {
+        padding: 10px 18px 15px 14px;
+        /* border-radius: 8px; */
+        font-weight: 600;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        box-shadow: none;
+        position: relative;
+      }
+
+      .enhanced-nav .nav-icon {
+        font-size: 1.2em;
+        opacity: 0.85;
+      }
+
+      /* Color coding for nav items */
+      .nav-home>a:hover,
+      .nav-home.active>a {
+        background: var(--brand-gold);
+        color: #fff;
+      }
+
+      .nav-books>a:hover,
+      .nav-books.active>a {
+        background: var(--brand-red);
+        color: #fff;
+      }
+
+      .nav-authors>a:hover,
+      .nav-authors.active>a {
+        background: var(--brand-blue);
+        color: #fff;
+      }
+
+      .nav-subjects>a:hover,
+      .nav-subjects.active>a {
+        background: var(--brand-green);
+        color: #fff;
+      }
+
+      .nav-offers>a:hover,
+      .nav-offers.active>a {
+        background: var(--brand-brown);
+        color: #fff;
+      }
+
+      .nav-contact>a:hover,
+      .nav-contact.active>a {
+        background: #8d6e63;
+        color: #fff;
+      }
+
+      /* .enhanced-nav .nav-item>a:focus {
+        outline: 1px solid var(--brand-gold);
+        outline-offset: 2px;
+      } */
+
+      .enhanced-nav .nav-item:hover,
+      .enhanced-nav .nav-item:focus-within {
+        transform: scale(1.03);
+      }
+
+      .enhanced-nav .mega-dropdowns {
+        position: absolute;
+        left: 0;
+        top: 100%;
+        width: 100%;
+        pointer-events: none;
+        z-index: 100;
+      }
+
+      .enhanced-nav .mega-dropdown {
+        display: none;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: linear-gradient(90deg, var(--paper-bg) 60%, var(--paper-accent) 100%);
+        box-shadow: 0 8px 32px rgba(200, 180, 120, 0.13);
+        border-radius: 0 0 12px 12px;
+        padding: 28px 0px 28px 36px;
+        gap: 20px;
+        flex-wrap: wrap;
+        flex-direction: row;
+        max-width: 100vw;
+        animation: fadeInNav 0.25s;
+        pointer-events: auto;
+      }
+
+      .enhanced-nav .mega-dropdown.active {
+        display: grid;
+      }
+
+      /* .dropdown-1.active {
+        display: grid !important;
+      } */
+
+      @keyframes fadeInNav {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .enhanced-nav .mega-dropdown .dropdown-section {
+        min-width: 150px;
+        /* margin-right: 32px; */
+      }
+
+      .enhanced-nav .mega-dropdown h4 {
+        font-size: 1.05rem;
+        color: var(--brand-red);
+        margin-bottom: 10px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .enhanced-nav .mega-dropdown ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* .enhanced-nav .mega-dropdown ul li {
+        margin-bottom: 15px;
+      } */
+
+      .enhanced-nav .mega-dropdown ul li a {
+        color: #333;
+        font-size: 0.98rem;
+        border-radius: 4px;
+        padding: 6px 10px;
+        transition: background 0.18s, color 0.18s;
+      }
+
+      .enhanced-nav .mega-dropdown ul li a:hover {
+        background: var(--paper-accent-new);
+        color: var(--brand-red);
+        /* scale: 1.05; */
+      }
+
+      .enhanced-nav .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 2.1rem;
+        color: var(--brand-red);
+        margin-left: auto;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+
+      .enhanced-nav .nav-toggle:hover {
+        color: var(--brand-gold);
+      }
+
+      /* Responsive styles */
+      @media (max-width: 1020px) {
+        .enhanced-nav .nav-links {
+          gap: 10px;
+        }
+
+        .enhanced-nav .mega-dropdown {
+          padding: 18px 10px;
+          gap: 18px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .enhanced-nav {
+          padding: 0 4vw;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .enhanced-nav {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 0;
+          min-height: 0;
+        }
+
+        .enhanced-nav .nav-links {
+          flex-direction: column;
+          width: 100%;
+          display: none;
+          background: #fff;
+          border-radius: 0 0 12px 12px;
+          box-shadow: 0 4px 16px rgba(200, 180, 120, 0.07);
+          margin-top: 8px;
+        }
+
+        .enhanced-nav.open .nav-links {
+          display: flex;
+        }
+
+        .enhanced-nav .nav-item>a {
+          width: 100%;
+          padding: 14px 22px;
+          border-radius: 0;
+          border-bottom: 1px solid #eee;
+          justify-content: flex-start;
+        }
+
+        .enhanced-nav .mega-dropdowns {
+          position: static;
+        }
+
+        .enhanced-nav .mega-dropdown {
+          position: static;
+          box-shadow: none;
+          border-radius: 0;
+          padding: 10px 18px;
+          width: 100%;
+          max-width: 100%;
+          min-width: 0;
+          display: none;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .enhanced-nav .mega-dropdown.active {
+          display: grid;
+        }
+
+        .enhanced-nav .nav-toggle {
+          display: block;
+          position: absolute;
+          right: 16px;
+          top: 10px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .enhanced-nav {
+          border-radius: 0;
+        }
+
+        .enhanced-nav .nav-links {
+          border-radius: 0 0 10px 10px;
+        }
+
+        .enhanced-nav .nav-toggle {
+          right: 8px;
+        }
+      }
+    </style>
+    <!-- Dropdown script moved to end of body for better DOM readiness -->
+  </header>
+
+  <main class="container">
+    <section class="main-banner" style="padding-left:0; height: 370px; position: relative; overflow: hidden;">
+      <div id="carousel" style="height:100%; width:100%; position:relative;">
+        <div class="carousel-slide active"
+          style="background: url('/img/premiumPaper.png') center/cover no-repeat; height:100%; width:100%; position:absolute; top:0; left:0; transition:opacity 0.7s;">
+          <div class="main-banner-content"
+            style="position: absolute; top: 50%; left: 7%; transform: translateY(-50%); background: rgba(0,0,0,0.45); padding: 30px 40px; border-radius: 12px;">
+            <h1 style="color:#fff; font-size:2.6rem; margin-bottom:12px;">Premium Paper for Every Purpose</h1>
+            <p style="color:#fff; font-size:1.2rem; margin-bottom:22px;">From notebooks to art sheets, find the
+              perfect paper products for your needs.</p>
+            <button class="btn-primary" style="font-size:1.1rem;">Shop Now</button>
+          </div>
+        </div>
+        <div class="carousel-slide"
+          style="background: url('/img/paper1.png') center/cover no-repeat; height:100%; width:100%; position:absolute; top:0; left:0; opacity:0; transition:opacity 0.7s;">
+          <div class="main-banner-content"
+            style="position: absolute; top: 50%; left: 7%; transform: translateY(-50%); background: rgba(0,0,0,0.45); padding: 30px 40px; border-radius: 12px;">
+            <h1 style="color:#fff; font-size:2.6rem; margin-bottom:12px;">Eco-Friendly & Recycled Papers</h1>
+            <p style="color:#fff; font-size:1.2rem; margin-bottom:22px;">Sustainable choices for your business,
+              school, and creative projects.</p>
+            <button class="btn-primary" style="font-size:1.1rem;">Explore Eco Range</button>
+          </div>
+        </div>
+        <div class="carousel-slide"
+          style="background: url('/img/paper2.png') center/cover no-repeat; height:100%; width:100%; position:absolute; top:0; left:0; opacity:0; transition:opacity 0.7s;">
+          <div class="main-banner-content"
+            style="position: absolute; top: 50%; left: 7%; transform: translateY(-50%); background: rgba(0,0,0,0.45); padding: 30px 40px; border-radius: 12px;">
+            <h1 style="color:#fff; font-size:2.6rem; margin-bottom:12px;">Sustainable Paper Solutions for Every Industry
+            </h1>
+            <p style="color:#fff; font-size:1.2rem; margin-bottom:22px;">Explore our wide range of premium industrial
+              and packaging papers.</p>
+            <button class="btn-primary" style="font-size:1.1rem;">View Products</button>
+          </div>
+        </div>
+        <!-- Carousel Controls -->
+        <button id="carousel-prev" aria-label="Previous"
+          style="position:absolute;top:50%;left:20px;transform:translateY(-50%);background:rgba(0,0,0,0.4);border:none;color:#fff;font-size:2rem;border-radius:50%;width:44px;height:44px;cursor:pointer;z-index:2;">&#10094;</button>
+        <button id="carousel-next" aria-label="Next"
+          style="position:absolute;top:50%;right:20px;transform:translateY(-50%);background:rgba(0,0,0,0.4);border:none;color:#fff;font-size:2rem;border-radius:50%;width:44px;height:44px;cursor:pointer;z-index:2;">&#10095;</button>
+        <!-- Carousel Dots -->
+        <div id="carousel-dots"
+          style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:2;">
+          <span class="carousel-dot active"
+            style="width:12px;height:12px;background:#fff;opacity:0.85;border-radius:50%;display:inline-block;cursor:pointer;"></span>
+          <span class="carousel-dot"
+            style="width:12px;height:12px;background:#fff;opacity:0.5;border-radius:50%;display:inline-block;cursor:pointer;"></span>
+          <span class="carousel-dot"
+            style="width:12px;height:12px;background:#fff;opacity:0.5;border-radius:50%;display:inline-block;cursor:pointer;"></span>
+        </div>
+      </div>
+    </section>
+    <!-- Carousel Banner End -->
+    <script>
+      // Simple Carousel Logic
+      const slides = document.querySelectorAll('.carousel-slide');
+      const dots = document.querySelectorAll('.carousel-dot');
+      let current = 0, timer;
+      function showSlide(idx) {
+        slides.forEach((s, i) => {
+          s.style.opacity = (i === idx) ? '1' : '0';
+          s.classList.toggle('active', i === idx);
+          dots[i].classList.toggle('active', i === idx);
+          dots[i].style.opacity = (i === idx) ? '0.85' : '0.5';
+        });
+        current = idx;
+      }
+      function nextSlide() {
+        showSlide((current + 1) % slides.length);
+      }
+      function prevSlide() {
+        showSlide((current - 1 + slides.length) % slides.length);
+      }
+      document.getElementById('carousel-next').onclick = () => { nextSlide(); resetTimer(); };
+      document.getElementById('carousel-prev').onclick = () => { prevSlide(); resetTimer(); };
+      dots.forEach((dot, i) => {
+        dot.onclick = () => { showSlide(i); resetTimer(); };
+      });
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(nextSlide, 5000);
+      }
+      timer = setInterval(nextSlide, 5000);
+      // Responsive: adjust banner height on mobile
+      window.addEventListener('resize', () => {
+        document.querySelector('.main-banner').style.height = window.innerWidth < 600 ? '220px' : '370px';
+      });
+    </script>
+    <style>
+      @media (max-width: 768px) {
+        .main-banner {
+          height: 220px !important;
+          padding-left: 0 !important;
+        }
+
+        .main-banner-content {
+          padding: 18px 12px !important;
+          left: 3% !important;
+          max-width: 90vw;
+        }
+
+        .main-banner-content h1 {
+          font-size: 1.3rem !important;
+        }
+
+        .main-banner-content p {
+          font-size: 0.95rem !important;
+        }
+
+        #carousel-prev,
+        #carousel-next {
+          width: 34px !important;
+          height: 34px !important;
+          font-size: 1.3rem !important;
+        }
+
+        #carousel-dots span {
+          width: 9px !important;
+          height: 9px !important;
+        }
+      }
+
+      .section-3 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .product-card-img {
+        height: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .featured-products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .featured-product-info {
+        padding: 0 10px;
+      }
+
+      .featured-product-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        /* padding: 5px 15px; */
+        padding-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .featured-product-title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        font-family: 'ohhh2', sans-serif;
+        margin: 10px 0 8px 0;
+      }
+
+      .featured-product-description {
+        font-size: 0.95rem;
+        color: #555;
+        margin-bottom: 7px;
+      }
+
+      .featured-product-price {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #222;
+        margin-bottom: 12px;
+      }
+    </style>
+
+    <section>
+      <div class="section2-div">
+        <div class="section2-image">
+          <img src="/img/mill2.png" alt="">
+        </div>
+
+        <div class="section2-right">
+          <h1 class="section-title">Your Trusted Partner in Sustainable Paper Packaging</h1>
+          <p class="section-description">
+            Shitla Papers is a leading manufacturer and supplier of high-quality paper products, catering to various
+            industries including packaging, printing, and specialty applications. With state-of-the-art manufacturing
+            facilities and a commitment to sustainability, we deliver innovative paper solutions that meet the evolving
+            needs of our customers worldwide.
+          </p>
+          <div>
+            <button>
+              <a href="/">
+                Learn More About Us
+              </a>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section>
+      <h2 class="section-title">Welcome to Shitla Papers - Your Trusted Paper Supplier</h2>
+      <p class="section-description">
+        At Shitla Papers, we specialize in providing high-quality paper products tailored to meet the diverse needs of
+        businesses and individuals alike. With a commitment to excellence and sustainability, we offer a wide range of
+        paper solutions designed for packaging, printing, and industrial applications. Explore our extensive catalog and
+        discover the perfect paper products to elevate your projects.
+      </p>
+    </section> -->
+
+    <section>
+      <div class="section-3">
+        <div>
+          <h1>Featured Products</h1>
+        </div>
+        <div>
+          <button class="btn-view-all">
+            <a href="/products">
+              View All Products
+            </a>
+          </button>
+        </div>
+      </div>
+      <div class="featured-products-grid">
+        <div class="featured-product-card">
+          <div class="product-card-img">
+            <img class="featured-product-image" src="/img/virginTop - Edited.png" alt="Virgin Top Liner" />
+          </div>
+          <div class="featured-product-info">
+            <div class="featured-product-title">Virgin Top Liner</div>
+            <div class="featured-product-description">High-quality virgin top liner paper for premium packaging
+              solutions.
+            </div>
+            <div class="featured-product-price">$22.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="featured-product-card">
+          <div class="product-card-img">
+            <img class="featured-product-image" src="/img/dcb85edd-60b2-4576-99c6-17520c037f29.png"
+              alt="Semi Chemical Fluting Medium" />
+          </div>
+          <div class="featured-product-info">
+            <div class="featured-product-title">Semi Chemical Fluting Medium</div>
+            <div class="featured-product-description">Durable semi-chemical fluting medium for robust corrugated boxes.
+            </div>
+            <div class="featured-product-price">$18.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="featured-product-card">
+          <div class="product-card-img">
+            <img class="featured-product-image" src="/img/whiteCraft.png" alt="White Kraft Liner" />
+          </div>
+          <div class="featured-product-info">
+            <div class="featured-product-title">White Kraft Liner</div>
+            <div class="featured-product-description">Premium white kraft liner paper for high-end packaging
+              applications.
+            </div>
+            <div class="featured-product-price">$25.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="featured-product-card">
+          <div class="product-card-img">
+            <img class="featured-product-image"
+              src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp"
+              alt="White Kraft Liner" />
+          </div>
+          <div class="featured-product-info">
+            <div class="featured-product-title">White Kraft Liner</div>
+            <div class="featured-product-description">Premium white kraft liner paper for high-end packaging
+              applications.
+            </div>
+            <div class="featured-product-price">$25.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="featured-product-card">
+          <div class="product-card-img">
+            <img class="featured-product-image"
+              src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp"
+              alt="White Kraft Liner" />
+          </div>
+          <div class="featured-product-info">
+            <div class="featured-product-title">White Kraft Liner</div>
+            <div class="featured-product-description">Premium white kraft liner paper for high-end packaging
+              applications.
+            </div>
+            <div class="featured-product-price">$25.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="featured-product-card">
+          <div class="product-card-img">
+            <img class="featured-product-image"
+              src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp"
+              alt="White Kraft Liner" />
+          </div>
+          <div class="featured-product-info">
+            <div class="featured-product-title">White Kraft Liner</div>
+            <div class="featured-product-description">Premium white kraft liner paper for high-end packaging
+              applications.
+            </div>
+            <div class="featured-product-price">$25.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="featured-product-card">
+          <div class="product-card-img">
+            <img class="featured-product-image"
+              src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp"
+              alt="White Kraft Liner" />
+          </div>
+          <div class="featured-product-info">
+            <div class="featured-product-title">White Kraft Liner</div>
+            <div class="featured-product-description">Premium white kraft liner paper for high-end packaging
+              applications.
+            </div>
+            <div class="featured-product-price">$25.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .carosel {
+        width: 100%;
+        overflow-x: auto;
+        margin: 40px 0;
+        display: flex;
+        /* border: 2px solid #ddd; */
+        scrollbar-width: none;
+      }
+
+      .carosel .card{
+        min-width: 200px;
+        flex: 0 0 3em;
+        /* height: 150px; */
+        background: #f9f9f9;
+        border-radius: 12px;
+        /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 0 10px;
+      }
+      .wrapper-carosel {
+        display: flex;
+        flex: 0 0 120rem;
+        gap: 20px;
+        animation: scrollCarosel 20s linear infinite;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      @keyframes scrollCarosel {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      
+    </style>
+
+    <section>
+      <div class="carosel">
+        <div class="wrapper-carosel">
+          <div class="card">
+            <img src="/img/1.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/2.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/3.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/4.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/5.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/6.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/7.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/8.png" alt="">
+          </div>
+        </div>
+
+        <div aria-hidden="true" class="wrapper-carosel">
+          <div class="card">
+            <img src="/img/1.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/2.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/3.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/4.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/5.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/6.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/7.png" alt="">
+          </div>
+          <div class="card">
+            <img src="/img/8.png" alt="">
+          </div>
+        </div>
+        
+        <!-- <div aria-hidden="true" class="wrapper-carosel">
+          <div class="card">
+            card data
+          </div>
+          <div class="card">
+            card data
+          </div>
+          <div class="card">
+            card data
+          </div>
+          <div class="card">
+            card data
+          </div>
+          <div class="card">
+            card data
+          </div>
+          <div class="card">
+            card data
+          </div>
+          <div class="card">
+            card data
+          </div>
+          <div class="card">
+            card data
+          </div>
+        </div> -->
+
+      </div>
+    </section>
+
+  
+    <section>
+      <h2 class="section-title">Why Choose Our Paper Products?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <img class="feature-icon" src="/icons/high-quality.svg" alt="High Quality" />
+          <div class="feature-title">High Quality</div>
+          <div class="feature-description">Our papers are crafted to meet the highest standards for durability and
+            performance.</div>
+        </div>
+        <div class="feature-card">
+          <img class="feature-icon" src="/icons/sustainability.svg" alt="Sustainability" />
+          <div class="feature-title">Sustainability</div>
+          <div class="feature-description">We prioritize eco-friendly materials and processes to reduce environmental
+            impact.</div>
+        </div>
+        <div class="feature-card">
+          <img class="feature-icon" src="/icons/variety.svg" alt="Wide Variety" />
+          <div class="feature-title">Wide Variety</div>
+          <div class="feature-description">From packaging to printing, we offer a diverse range of paper products for
+            all needs.</div>
+        </div>
+        <div class="feature-card">
+          <img class="feature-icon" src="/icons/customer-support.svg" alt="Customer Support" />
+          <div class="feature-title">Customer Support</div>
+          <div class="feature-description">Our team is here to help you find the perfect paper solutions for your
+            projects.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Explore Our Paper Categories</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <img class="category-image" src="https://shitlapapers.com/wp-content/uploads/2024/06/Virgin-Top-Liner.webp"
+            alt="Virgin Top Liner" />
+          <div class="category-info">
+            <div class="category-title">Virgin Top Liner</div>
+            <button class="btn-view">View Products</button>
+          </div>
+        </div>
+        <div class="category-card">
+          <img class="category-image"
+            src="https://shitlapapers.com/wp-content/uploads/2024/06/Semi-Chemical-Fluting-Medium.webp"
+            alt="Semi Chemical Fluting Medium" />
+          <div class="category-info">
+            <div class="category-title">Semi Chemical Fluting Medium</div>
+            <button class="btn-view">View Products</button>
+          </div>
+        </div>
+        <div class="category-card">
+          <img class="category-image" src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp"
+            alt="White Kraft Liner" />
+          <div class="category-info">
+            <div class="category-title">White Kraft Liner</div>
+            <button class="btn-view">View Products</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section>
+      <h2 class="section-title">Featured Paper Products</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img class="product-image" src="https://shitlapapers.com/wp-content/uploads/2024/06/Virgin-Top-Liner.webp"
+            alt="Virgin Top Liner" />
+          <div class="product-info">
+            <div class="product-title">Virgin Top Liner</div>
+            <div class="product-description">High-quality virgin top liner paper for premium packaging solutions.</div>
+            <div class="product-price">$22.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img class="product-image"
+            src="https://shitlapapers.com/wp-content/uploads/2024/06/Semi-Chemical-Fluting-Medium.webp"
+            alt="Semi Chemical Fluting Medium" />
+          <div class="product-info">
+            <div class="product-title">Semi Chemical Fluting Medium</div>
+            <div class="product-description">Durable semi-chemical fluting medium for robust corrugated boxes.</div>
+            <div class="product-price">$18.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img class="product-image" src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp"
+            alt="White Kraft Liner" />
+          <div class="product-info">
+            <div class="product-title">White Kraft Liner</div>
+            <div class="product-description">Premium white kraft liner paper for high-end packaging applications.</div>
+            <div class="product-price">$25.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- <section>
+      <h2 class="section-title">International Booker Prize 2025 Books</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img class="product-image" src="https://shitlapapers.com/wp-content/uploads/2024/06/Virgin-Top-Liner.webp"
+            alt="Book 1" />
+          <div class="product-info">
+            <div class="product-title">Virgin Top Liner</div>
+            <div class="product-author">Author X</div>
+            <div class="product-price">$22.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img class="product-image"
+            src="https://shitlapapers.com/wp-content/uploads/2024/06/Semi-Chemical-Fluting-Medium.webp" alt="Book 2" />
+          <div class="product-info">
+            <div class="product-title">Semi Chemical Fluting Medium</div>
+            <div class="product-author">Author Y</div>
+            <div class="product-price">$18.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img class="product-image" src="https://shitlapapers.com/wp-content/uploads/2024/06/WHITE-KRAFT-LINER.webp"
+            alt="Book 3" />
+          <div class="product-info">
+            <div class="product-title">White Kraft Liner</div>
+            <div class="product-author">Author Z</div>
+            <div class="product-price">$25.99</div>
+            <button class="btn-buy">Enquiry Now</button>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- <section class="publishers">
+      <img class="publisher-logo"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Atlantic_logo.svg/120px-Atlantic_logo.svg.png"
+        alt="Atlantic" />
+      <img class="publisher-logo"
+        src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3e/Peacock_Books_logo.svg/120px-Peacock_Books_logo.svg.png"
+        alt="Peacock Books" />
+      <img class="publisher-logo"
+        src="https://upload.wikimedia.org/wikipedia/en/thumb/0/0b/Wiley_logo.svg/120px-Wiley_logo.svg.png"
+        alt="Wiley" />
+      <img class="publisher-logo"
+        src="https://upload.wikimedia.org/wikipedia/en/thumb/6/6a/Oxford_University_Press_logo.svg/120px-Oxford_University_Press_logo.svg.png"
+        alt="Oxford" />
+      <img class="publisher-logo"
+        src="https://upload.wikimedia.org/wikipedia/en/thumb/7/7a/Springer_logo.svg/120px-Springer_logo.svg.png"
+        alt="Springer" />
+    </section>
+
+    <section>
+      <h2 class="section-title">Customer Reviews</h2>
+      <div class="reviews">
+        <div class="review-card">
+          <img class="review-photo" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer 1" />
+          <div class="review-name">Anita</div>
+        </div>
+        <div class="review-card">
+          <img class="review-photo" src="https://randomuser.me/api/portraits/men/46.jpg" alt="Customer 2" />
+          <div class="review-name">Raj</div>
+        </div>
+        <div class="review-card">
+          <img class="review-photo" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Customer 3" />
+          <div class="review-name">Meera</div>
+        </div>
+        <div class="review-card">
+          <img class="review-photo" src="https://randomuser.me/api/portraits/men/52.jpg" alt="Customer 4" />
+          <div class="review-name">Suresh</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="popular-subjects">
+      <h2 class="section-title">Popular Subjects</h2>
+      <p>
+        Explore a wide range of subjects including literature, science, history, business, and more. Our curated
+        collections help you find the perfect book for your interests and needs.
+      </p>
+    </section> -->
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const nav = document.querySelector('.mega-nav');
+      if (!nav) return;
+      const navToggle = nav.querySelector('.nav-toggle');
+      const navLinks = nav.querySelector('.nav-links');
+      const navItems = Array.from(nav.querySelectorAll('.nav-item'));
+      const dropdowns = Array.from(nav.querySelectorAll('.mega-dropdowns .mega-dropdown'));
+      const megaDropdowns = nav.querySelector('.mega-dropdowns');
+
+      function closeDropdowns() {
+        dropdowns.forEach(dd => dd.classList.remove('active'));
+        navItems.forEach(i => i.classList.remove('active'));
+      }
+
+      // Desktop hover/focus logic
+      navItems.forEach(item => {
+        const dropdownName = item.getAttribute('data-dropdown');
+        const dropdown = nav.querySelector(`.mega-dropdown[data-dropdown="${dropdownName}"]`);
+        // Desktop: show on hover/focus
+        item.addEventListener('mouseenter', () => {
+          if (window.innerWidth > 768) {
+            closeDropdowns();
+            if (dropdown) dropdown.classList.add('active');
+            item.classList.add('active');
+          }
+        });
+
+        item.addEventListener('mouseleave', (e) => {
+          if (window.innerWidth > 768) {
+            const related = e.relatedTarget;
+            // If the mouse goes into a dropdown, do nothing
+            if (related && (related.closest('.mega-dropdown') || related.closest('.nav-item'))) {
+              return;
+            }
+            closeDropdowns();
+          }
+        });
+
+        item.addEventListener('focusin', () => {
+          if (window.innerWidth > 768) {
+            closeDropdowns();
+            if (dropdown) dropdown.classList.add('active');
+            item.classList.add('active');
+          }
+        });
+        item.addEventListener('focusout', () => {
+          if (window.innerWidth > 768) {
+            closeDropdowns();
+          }
+        });
+        // Mobile: toggle on click
+        item.querySelector('a').addEventListener('click', function (e) {
+          if (window.innerWidth <= 768) {
+            e.preventDefault();
+            const isActive = item.classList.contains('active');
+            closeDropdowns();
+            if (!isActive) {
+              item.classList.add('active');
+              if (dropdown) dropdown.classList.add('active');
+            }
+          }
+        });
+      });
+
+      // Show dropdown on hover over dropdown area (desktop)
+      if (megaDropdowns) {
+        megaDropdowns.addEventListener('mouseenter', () => {
+          // Do nothing, keep open
+        });
+        megaDropdowns.addEventListener('mouseleave', () => {
+          if (window.innerWidth > 768) {
+            closeDropdowns();
+          }
+        });
+      }
+
+      // Navbar toggle for mobile
+      if (navToggle) {
+        navToggle.addEventListener('click', function (e) {
+          nav.classList.toggle('open');
+          if (!nav.classList.contains('open')) {
+            closeDropdowns();
+          }
+        });
+      }
+
+      // Close nav/dropdowns when clicking outside (mobile)
+      document.addEventListener('click', function (e) {
+        if (window.innerWidth <= 768 && !nav.contains(e.target)) {
+          nav.classList.remove('open');
+          closeDropdowns();
+        }
+      });
+
+      // Responsive: close nav on resize up
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 768) {
+          nav.classList.remove('open');
+          closeDropdowns();
+        }
+      });
+    });
+  </script>
+  <script src="shitla.js"></script>
+</body>
+
+</html>

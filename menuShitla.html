@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shitla Side Menu</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f7f7f7;
+        }
+        .side-menu {
+            width: 340px;
+            background: #fff;
+            height: 100vh;
+            box-shadow: 2px 0 16px rgba(0,0,0,0.07);
+            padding: 24px 0 0 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        .side-menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .side-menu li {
+            margin-bottom: 8px;
+        }
+        .menu-link, .menu-link-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            font-size: 1.13rem;
+            color: #222;
+            background: #f4f4f4;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.18s;
+            text-decoration: none;
+        }
+        .menu-link-main {
+            font-weight: 600;
+            background: #ededed;
+        }
+        .menu-link:hover, .menu-link-main:hover {
+            background: #e0d6b9;
+        }
+        .submenu {
+            display: none;
+            background: #faf9f6;
+            margin: 0 0 0 16px;
+            border-left: 2px solid #e0d6b9;
+            border-radius: 0 0 8px 8px;
+        }
+        .submenu.open {
+            display: block;
+        }
+        .submenu li {
+            margin-bottom: 0;
+        }
+        .submenu-link {
+            display: block;
+            padding: 14px 32px;
+            color: #7a5c2e;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+        .submenu-link:hover {
+            background: #f7e9c6;
+        }
+        .menu-divider {
+            border: none;
+            border-top: 1px solid #ececec;
+            margin: 18px 0;
+        }
+        .menu-account {
+            margin-top: 32px;
+            padding: 0 28px;
+            color: #888;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .menu-account:hover {
+            color: #bfa14a;
+        }
+        /* Scrollbar styling */
+        .side-menu {
+            scrollbar-width: thin;
+            scrollbar-color: #e0d6b9 #fff;
+        }
+        .side-menu::-webkit-scrollbar {
+            width: 8px;
+        }
+        .side-menu::-webkit-scrollbar-thumb {
+            background: #e0d6b9;
+            border-radius: 8px;
+        }
+        .side-menu::-webkit-scrollbar-track {
+            background: #fff;
+        }
+        @media (max-width: 500px) {
+            .side-menu {
+                width: 100vw;
+                padding-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="side-menu">
+        <ul>
+            <li>
+                <button class="menu-link-main" onclick="toggleSubmenu('models-submenu')">
+                    Models
+                    <span>&#8250;</span>
+                </button>
+                <ul class="submenu" id="models-submenu">
+                    <li><a class="submenu-link" href="#">718</a></li>
+                    <li><a class="submenu-link" href="#">911</a></li>
+                    <li><a class="submenu-link" href="#">Taycan</a></li>
+                    <li><a class="submenu-link" href="#">Macan</a></li>
+                    <li><a class="submenu-link" href="#">Cayenne</a></li>
+                    <li><a class="submenu-link" href="#">Panamera</a></li>
+                </ul>
+            </li>
+            <li>
+                <button class="menu-link-main" onclick="toggleSubmenu('shopping-submenu')">
+                    Shopping Tools
+                    <span>&#8250;</span>
+                </button>
+                <ul class="submenu" id="shopping-submenu">
+                    <li><a class="submenu-link" href="#">Finance</a></li>
+                    <li><a class="submenu-link" href="#">Offers</a></li>
+                    <li><a class="submenu-link" href="#">Compare Models</a></li>
+                </ul>
+            </li>
+            <li>
+                <a class="menu-link" href="#">Porsche Shop</a>
+            </li>
+            <li>
+                <button class="menu-link" onclick="toggleSubmenu('services-submenu')">
+                    Services
+                    <span>&#8250;</span>
+                </button>
+                <ul class="submenu" id="services-submenu">
+                    <li><a class="submenu-link" href="#">Service & Maintenance</a></li>
+                    <li><a class="submenu-link" href="#">Warranty</a></li>
+                    <li><a class="submenu-link" href="#">Accessories</a></li>
+                </ul>
+            </li>
+            <li>
+                <button class="menu-link" onclick="toggleSubmenu('experience-submenu')">
+                    Experience
+                    <span>&#8250;</span>
+                </button>
+                <ul class="submenu" id="experience-submenu">
+                    <li><a class="submenu-link" href="#">Events</a></li>
+                    <li><a class="submenu-link" href="#">Driving Experience</a></li>
+                    <li><a class="submenu-link" href="#">News</a></li>
+                </ul>
+            </li>
+            <li>
+                <button class="menu-link" onclick="toggleSubmenu('find-center-submenu')">
+                    Find Your Porsche Center
+                    <span>&#8250;</span>
+                </button>
+                <ul class="submenu" id="find-center-submenu">
+                    <li><a class="submenu-link" href="#">Dealer Locator</a></li>
+                    <li><a class="submenu-link" href="#">Contact Us</a></li>
+                </ul>
+            </li>
+        </ul>
+        <hr class="menu-divider">
+        <div class="menu-account" onclick="toggleSubmenu('account-submenu')">
+            <span>&#128100;</span>
+            Account
+            <span style="margin-left:auto;">&#8250;</span>
+        </div>
+        <ul class="submenu" id="account-submenu" style="margin-left:44px;">
+            <li><a class="submenu-link" href="#">Login</a></li>
+            <li><a class="submenu-link" href="#">Register</a></li>
+            <li><a class="submenu-link" href="#">Orders</a></li>
+        </ul>
+    </nav>
+    <script>
+        function toggleSubmenu(id) {
+            document.querySelectorAll('.submenu').forEach(function(menu) {
+                if (menu.id === id) {
+                    menu.classList.toggle('open');
+                } else {
+                    menu.classList.remove('open');
+                }
+            });
+        }
+        // Optional: Close all submenus when clicking outside
+        document.body.addEventListener('click', function(e) {
+            if (!e.target.closest('.side-menu')) {
+                document.querySelectorAll('.submenu').forEach(function(menu) {
+                    menu.classList.remove('open');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

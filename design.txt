@@ -1,0 +1,37 @@
+HEADER
+ ├ Logo | Navigation (Home / Products / Industries / About / Sustainability / Contact) | Search / Enquiry Button
+
+HERO SLIDER
+ ├ Full-width images (3 slides): 
+ │  • Slide 1: Big headline (“Sustainable Paper Solutions for Every Industry”) + Sub-text + CTA button “Explore Products”
+ │  • Slide 2: Industry use-case image (e.g., food packaging) + headline + “Request A Quote”
+ │  • Slide 3: Feature image (rolls of paper / factory line) + headline + “View Our Capabilities”
+
+FEATURED CATEGORIES
+ ├ Grid of 4-6 categories (each: icon/image + category name + one-line descriptor + “View Details” link)
+
+ABOUT US SUMMARY
+ ├ Two-column: Image (left) + short text (right) with heading, 3–4 lines about company, and “Learn More” button
+
+HIGHLIGHTED PRODUCTS / SOLUTIONS
+ ├ A card-grid (6-8 cards) each: product image + name + short spec + “Send Enquiry”
+
+INDUSTRIES WE SERVE
+ ├ Icon or image strip + industry name + descriptor (e.g., Food & Beverage, Printing, FMCG, E-Commerce & Retail) + “Explore More”
+
+WHY CHOOSE US
+ ├ Stats & trust indicators: e.g. “40+ years”, “Serving 20+ countries”, “On-time delivery”, “500 + clients”
+ ├ Client logos carousel
+
+TESTIMONIALS / CLIENT QUOTES
+ ├ Slider of 2-3 short quotes + client name + company
+
+SUSTAINABILITY / ECO COMMITMENT
+ ├ Full-width section: image + short paragraph + button “Our Green Mission”
+
+STRONG CTA SECTION
+ ├ Bold row with background colour: “Looking for the right paper / packaging solution?” + two buttons: “Send Enquiry” / “Request Sample”
+
+FOOTER
+ ├ Quick links, contact info, social icons, copyright
+

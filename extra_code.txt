@@ -1,0 +1,142 @@
+1️⃣ Header
+
+Top bar: Contact info, email, and social media icons.
+
+Main navigation bar:
+
+Logo (left-aligned)
+
+Menu items: Home | About Us | Products | Industries | Sustainability | Blog | Contact
+
+Buttons: Get Quote / Enquiry Now
+
+Search bar (for quick product search)
+
+2️⃣ Hero Section (Slider / Banner)
+
+Full-width image slider (3–4 slides) with high-quality photos of paper products, packaging, and industries served.
+
+Each slide includes:
+
+Headline: “Sustainable Paper Solutions for Every Industry”
+
+Subtext: “Explore our wide range of premium industrial and packaging papers.”
+
+CTA buttons: View Products | Request a Quote
+
+(You can use subtle parallax or motion effects for a modern feel.)
+
+3️⃣ Featured Product Categories
+
+Display 4–6 key product categories with clean icons or thumbnails:
+
+Kraft Paper
+
+Butter Paper
+
+Food Wrapping Paper
+
+Coated Paper
+
+Printing Paper
+
+Board & Cartons
+
+Each box should include:
+
+Product image
+
+Category name
+
+Short line like “Eco-friendly, food-safe options available.”
+
+Button: View Details
+
+(Think of this as your “shop by category” section.)
+
+4️⃣ About Company (Compact Version)
+
+Use a clean two-column section:
+
+Left: Image of paper rolls or production line.
+
+Right:
+
+Heading: “Your Trusted Partner in Sustainable Paper Packaging”
+
+Short 4–5 lines about your legacy, clients, and quality.
+
+CTA: Learn More About Us
+
+5️⃣ Best-Selling or Featured Products
+
+Show 6–8 products in a grid layout (cards).
+Each card includes:
+
+Product photo
+
+Product name
+
+Key specs (GSM, color, use)
+
+Buttons: View Details | Send Enquiry
+
+(Optional: Add “New” or “Popular” ribbons for attraction.)
+
+6️⃣ Industries We Serve
+
+Use icons or small illustrations for each industry:
+
+Food Packaging
+
+Printing & Publishing
+
+FMCG
+
+E-commerce
+
+Pharma
+
+Retail
+
+Below each: 1-line description + Explore More link.
+
+7️⃣ Why Choose Us
+
+A simple stats + trust section, e.g.:
+
+🏭 40+ Years in Business
+
+🌍 Supplying to 20+ Countries
+
+🚚 On-Time Delivery
+
+💬 High Customer Satisfaction
+
+Include client logos in a horizontal carousel here.
+
+8️⃣ Testimonials / Client Feedback
+
+Add short client quotes in a clean slider format.
+
+9️⃣ Sustainability / Eco Commitment Section
+
+Include a short paragraph + photo showing eco-friendly manufacturing or recycling efforts.
+Button: Know More About Our Green Mission
+
+🔟 Enquiry / Call-to-Action Section
+
+Bold and visually distinct (e.g. brown background with white text):
+
+“Looking for the right paper solution for your business?”
+[Send Enquiry] [Request a Sample]
+
+Footer
+
+Quick Links (About, Products, Contact, Privacy Policy)
+
+Contact Info
+
+Social Media
+
+Small line: “© 2025 Shitla Papers. All Rights Reserved.”
